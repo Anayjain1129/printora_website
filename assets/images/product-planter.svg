@@ -1,0 +1,20 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='800' height='1000' viewBox='0 0 800 1000'>
+<defs>
+  <linearGradient id='g' x1='0' y1='0' x2='0.3' y2='1'><stop offset='0%' stop-color='#f6f1ea'/><stop offset='100%' stop-color='#e8dfd2'/></linearGradient>
+  <pattern id='grain' x='0' y='0' width='6' height='6' patternUnits='userSpaceOnUse'><line x1='0' y1='6' x2='6' y2='6' stroke='#000' stroke-opacity='0.03' stroke-width='0.6'/></pattern>
+</defs>
+<rect width='800' height='1000' fill='url(#g)'/>
+<rect width='800' height='1000' fill='url(#grain)'/>
+
+<g fill='none' stroke='#5a5550' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'>
+  <path d='M290 460 L330 680 L470 680 L510 460 Z'/>
+  <line x1='290' y1='460' x2='510' y2='460'/>
+  <path d='M330 460 L360 680 M400 460 L400 680 M470 460 L440 680'/>
+  <path d='M400 460 C400 400 370 390 360 340' /><path d='M360 340 C340 350 330 380 345 400' /><path d='M360 340 C380 345 395 370 385 400' />
+  <path d='M400 460 C410 390 440 380 460 330' /><path d='M460 330 C440 335 425 360 430 390' /><path d='M460 330 C480 340 490 370 475 400' />
+  <path d='M400 420 C380 390 350 385 330 360' /><path d='M330 360 C320 380 325 405 345 420' />
+</g>
+<g stroke='#c9bba8' stroke-width='0.8' opacity='0.7'><line x1='310' y1='675' x2='490' y2='675'/><line x1='310' y1='665' x2='490' y2='665'/><line x1='310' y1='655' x2='490' y2='655'/><line x1='310' y1='645' x2='490' y2='645'/><line x1='310' y1='635' x2='490' y2='635'/><line x1='310' y1='625' x2='490' y2='625'/><line x1='310' y1='615' x2='490' y2='615'/><line x1='310' y1='605' x2='490' y2='605'/><line x1='310' y1='595' x2='490' y2='595'/><line x1='310' y1='585' x2='490' y2='585'/><line x1='310' y1='575' x2='490' y2='575'/><line x1='310' y1='565' x2='490' y2='565'/><line x1='310' y1='555' x2='490' y2='555'/><line x1='310' y1='545' x2='490' y2='545'/><line x1='310' y1='535' x2='490' y2='535'/><line x1='310' y1='525' x2='490' y2='525'/><line x1='310' y1='515' x2='490' y2='515'/><line x1='310' y1='505' x2='490' y2='505'/><line x1='310' y1='495' x2='490' y2='495'/><line x1='310' y1='485' x2='490' y2='485'/></g>
+<text x='400' y='790' font-family='Georgia,serif' font-size='22' fill='#8a8178' text-anchor='middle' letter-spacing='4'>GEO PLANTER POT</text>
+<text x='400' y='820' font-family='Arial,sans-serif' font-size='11' fill='#a9a196' text-anchor='middle' letter-spacing='3'>PLACEHOLDER PRODUCT IMAGE</text>
+</svg>

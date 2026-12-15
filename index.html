@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Printora | 3D Printed Gifts, Decor & Custom Prints in India</title>
+  <meta name="description" content="Printora is a small Indian 3D-printing studio making thoughtful gifts, desk organisers, lamps, name keychains and custom prints. Made to order, layer by layer. Ships across India.">
+  <meta name="keywords" content="3D printed gifts India, custom 3D printing, personalised keychain, 3D printed lamp, desk organiser, Printora">
+  <meta name="author" content="Printora Studio">
+  <meta property="og:title" content="Printora | 3D Printed Gifts & Custom Prints">
+  <meta property="og:description" content="Thoughtful things, printed layer by layer. Custom 3D-printed gifts, decor and desk essentials, made to order in India.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/images/og-preview.svg">
+  <meta property="og:url" content="https://printora.in/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="gift.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- Scroll / print progress bar -->
+  <div class="scroll-progress" aria-hidden="true">
+    <div class="scroll-progress-bar" id="scrollProgressBar"></div>
+  </div>
+
+  <!-- Announcement bar -->
+  <div class="announcement-bar">
+    <div class="announcement-inner">
+      <span>Free shipping on orders above Rs. 999</span>
+      <span class="announcement-dot" aria-hidden="true">•</span>
+      <span>Made to order, layer by layer</span>
+      <span class="announcement-dot" aria-hidden="true">•</span>
+      <a href="pages/custom.html">DM us for custom prints</a>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header" id="siteHeader">
+    <nav class="nav" aria-label="Primary navigation">
+      <a class="brand" href="index.html" aria-label="Printora home">
+        <img src="gift.png" alt="Printora logo" class="brand-logo" width="42" height="42">
+        <span class="brand-name">PRINTORA</span>
+      </a>
+
+      <button class="icon-btn mobile-toggle" id="mobileToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">
+        <svg viewBox="0 0 24 24"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></svg>
+      </button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="pages/shop.html">Shop</a></li>
+        <li><a href="pages/custom.html">Custom Studio</a></li>
+        <li><a href="https://www.shiprocket.in/shipment-tracking/" target="_blank" rel="noopener">Track Order</a></li>
+        <li><a href="pages/about.html">About</a></li>
+        <li><a href="pages/contact.html">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a class="icon-btn hide-mobile-sm" href="pages/shop.html" aria-label="Search products">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.65" y2="16.65"/></svg>
+        </a>
+        <a class="icon-btn hide-mobile-sm" href="https://www.instagram.com/printora.studios/" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg>
+        </a>
+        <button class="icon-btn" id="cartBtn" aria-label="Open cart">
+          <svg viewBox="0 0 24 24"><path d="M6 8V6a6 6 0 1 1 12 0v2"/><path d="M3 8h18l-1 13H4L3 8z"/></svg>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile nav drawer -->
+    <div class="mobile-nav" id="mobileNav" aria-hidden="true">
+      <ul class="mobile-nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="pages/shop.html">Shop</a></li>
+        <li><a href="pages/custom.html">Custom Studio</a></li>
+        <li><a href="https://www.shiprocket.in/shipment-tracking/" target="_blank" rel="noopener">Track Order</a></li>
+        <li><a href="pages/about.html">About</a></li>
+        <li><a href="pages/contact.html">Contact</a></li>
+        <li><a href="https://www.instagram.com/printora.studios/" target="_blank" rel="noopener">Instagram @printora.studios</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- ==================== HERO ==================== -->
+  <section class="hero" id="home">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow hero-eyebrow">
+          <span class="eyebrow-line"></span>
+          <span>Made in India · Printed to order</span>
+        </p>
+        <h1 class="hero-title">
+          <span class="hero-title-line">Thoughtful things,</span>
+          <span class="hero-title-line">printed <span class="serif-italic">layer by layer.</span></span>
+        </h1>
+        <p class="hero-lead">
+          Printora is a small 3D-printing studio crafting gifts, desk essentials, and custom keepsakes. Every piece is made to order, with care, just for you.
+        </p>
+        <div class="hero-actions">
+          <a href="pages/shop.html" class="btn btn-primary btn-arrow">Shop the collection</a>
+          <a href="pages/custom.html" class="btn btn-ghost btn-arrow">Make something custom</a>
+        </div>
+        <div class="hero-trust">
+          <div class="hero-trust-item">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 16.9 6.2 20l1.1-6.6L2.6 8.8l6.5-.9L12 2z"/></svg>
+            <span>Made to order</span>
+          </div>
+          <div class="hero-trust-item">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v8H3zM14 10h4l3 3v2h-7v-5z"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="16.5" cy="17.5" r="1.5"/></svg>
+            <span>Ships across India</span>
+          </div>
+          <div class="hero-trust-item">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M7 12l3 3 7-7"/></svg>
+            <span>Personalised for you</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-label="Animation showing a 3D printed gift building layer by layer">
+        <div class="print-stage">
+          <div class="print-stage-glow"></div>
+          <!-- The print bed -->
+          <div class="print-bed">
+            <div class="print-bed-surface"></div>
+          </div>
+          <!-- The product that builds up layer by layer -->
+          <div class="print-object" id="printObject">
+            <svg class="print-gift" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A gift box being 3D printed layer by layer">
+              <defs>
+                <linearGradient id="giftGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" style="stop-color:#f0e6d8;stop-opacity:1" />
+                  <stop offset="100%" style="stop-color:#ddd0be;stop-opacity:1" />
+                </linearGradient>
+                <linearGradient id="ribbonGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" style="stop-color:#e08a6a;stop-opacity:1" />
+                  <stop offset="100%" style="stop-color:#c46343;stop-opacity:1" />
+                </linearGradient>
+              </defs>
+              <!-- Box body layers (built bottom to top) -->
+              <g class="print-layers">
+                <g class="print-layer" style="--i:1"><rect x="45" y="148" width="110" height="10" rx="2" fill="url(#giftGrad)" stroke="#cfc2ae" stroke-width="0.8"/><line x1="45" y1="153" x2="155" y2="153" stroke="#c9bba6" stroke-width="0.4" opacity="0.6"/></g>
+                <g class="print-layer" style="--i:2"><rect x="45" y="138" width="110" height="10" rx="2" fill="url(#giftGrad)" stroke="#cfc2ae" stroke-width="0.8"/><line x1="45" y1="143" x2="155" y2="143" stroke="#c9bba6" stroke-width="0.4" opacity="0.6"/></g>
+                <g class="print-layer" style="--i:3"><rect x="45" y="128" width="110" height="10" rx="2" fill="url(#giftGrad)" stroke="#cfc2ae" stroke-width="0.8"/><line x1="45" y1="133" x2="155" y2="133" stroke="#c9bba6" stroke-width="0.4" opacity="0.6"/></g>
+                <g class="print-layer" style="--i:4"><rect x="45" y="118" width="110" height="10" rx="2" fill="url(#giftGrad)" stroke="#cfc2ae" stroke-width="0.8"/><line x1="45" y1="123" x2="155" y2="123" stroke="#c9bba6" stroke-width="0.4" opacity="0.6"/></g>
+                <g class="print-layer" style="--i:5"><rect x="45" y="108" width="110" height="10" rx="2" fill="url(#giftGrad)" stroke="#cfc2ae" stroke-width="0.8"/><line x1="45" y1="113" x2="155" y2="113" stroke="#c9bba6" stroke-width="0.4" opacity="0.6"/></g>
+                <g class="print-layer" style="--i:6"><rect x="45" y="98" width="110" height="10" rx="2" fill="url(#giftGrad)" stroke="#cfc2ae" stroke-width="0.8"/><line x1="45" y1="103" x2="155" y2="103" stroke="#c9bba6" stroke-width="0.4" opacity="0.6"/></g>
+                <!-- Lid -->
+                <g class="print-layer" style="--i:7"><rect x="40" y="88" width="120" height="12" rx="2.5" fill="#e8dccb" stroke="#cfc2ae" stroke-width="0.8"/><line x1="40" y1="94" x2="160" y2="94" stroke="#c9bba6" stroke-width="0.4" opacity="0.6"/></g>
+                <!-- Vertical ribbon -->
+                <g class="print-layer ribbon-layer" style="--i:8"><rect x="93" y="88" width="14" height="70" rx="1" fill="url(#ribbonGrad)" opacity="0.92"/></g>
+                <!-- Horizontal ribbon -->
+                <g class="print-layer ribbon-layer" style="--i:9"><rect x="40" y="118" width="120" height="14" rx="1" fill="url(#ribbonGrad)" opacity="0.92"/></g>
+                <!-- Bow -->
+                <g class="print-layer bow-layer" style="--i:10">
+                  <ellipse cx="84" cy="72" rx="16" ry="11" fill="none" stroke="#d97757" stroke-width="3.5"/>
+                  <ellipse cx="116" cy="72" rx="16" ry="11" fill="none" stroke="#d97757" stroke-width="3.5"/>
+                  <circle cx="100" cy="78" r="5" fill="#d97757"/>
+                  <path d="M95 82 L88 100" stroke="#d97757" stroke-width="3" stroke-linecap="round"/>
+                  <path d="M105 82 L112 100" stroke="#d97757" stroke-width="3" stroke-linecap="round"/>
+                </g>
+              </g>
+              <!-- Print nozzle that moves -->
+              <g class="print-nozzle" id="printNozzle">
+                <line x1="100" y1="10" x2="100" y2="38" stroke="#888" stroke-width="2" stroke-linecap="round"/>
+                <path d="M94 38 L100 50 L106 38 Z" fill="#666"/>
+                <circle cx="100" cy="50" r="1.5" fill="#d97757" class="nozzle-dot"/>
+              </g>
+            </svg>
+            <!-- Layer scan line -->
+            <div class="print-scanline" id="printScanline"></div>
+          </div>
+          <div class="print-status">
+            <span class="print-status-dot"></span>
+            <span class="print-status-text" id="printStatusText">Printing layer <span id="layerCount">1</span> of 10</span>
+          </div>
+        </div>
+        <p class="hero-visual-caption">Every Printora piece is built layer by layer.</p>
+      </div>
+    </div>
+    <!-- Layer-line divider -->
+    <div class="layer-divider" aria-hidden="true">
+      <svg viewBox="0 0 1200 20" preserveAspectRatio="none"><path d="M0 10 Q 30 2, 60 10 T 120 10 T 180 10 T 240 10 T 300 10 T 360 10 T 420 10 T 480 10 T 540 10 T 600 10 T 660 10 T 720 10 T 780 10 T 840 10 T 900 10 T 960 10 T 1020 10 T 1080 10 T 1140 10 T 1200 10" fill="none" stroke="currentColor" stroke-width="1"/></svg>
+    </div>
+  </section>
+
+  <!-- ==================== TRUST STRIP ==================== -->
+  <div class="trust-strip">
+    <div class="container trust-strip-inner">
+      <div class="trust-strip-item">
+        <span class="trust-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-5"/></svg>
+        </span>
+        <span>Secure checkout via WhatsApp</span>
+      </div>
+      <div class="trust-strip-item">
+        <span class="trust-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M14 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7l-5-5z"/><path d="M14 2v5h5M9 13h6M9 17h4"/></svg>
+        </span>
+        <span>Made to order, less waste</span>
+      </div>
+      <div class="trust-strip-item">
+        <span class="trust-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M3 7h11v8H3zM14 10h4l3 3v2h-7v-5z"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="16.5" cy="17.5" r="1.5"/></svg>
+        </span>
+        <span>Ships pan-India</span>
+      </div>
+      <div class="trust-strip-item">
+        <span class="trust-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        </span>
+        <span>Fast, friendly support</span>
+      </div>
+    </div>
+  </div>
+  <!-- ==================== SHOP BY CATEGORY ==================== -->
+  <section class="section" id="categories">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="section-label">Shop by category</p>
+          <h2 class="section-title">Find your <span class="serif-italic">kind of thing.</span></h2>
+          <p class="section-desc">From desk buddies to heartfelt gifts, there's a little something for every corner and every person.</p>
+        </div>
+        <a href="pages/shop.html" class="btn btn-ghost btn-arrow">Browse all</a>
+      </div>
+      <div class="category-grid" id="categoryGrid">
+        <!-- rendered by JS -->
+      </div>
+    </div>
+  </section>
+
+  <div class="layer-divider layer-divider-soft" aria-hidden="true">
+    <svg viewBox="0 0 1200 20" preserveAspectRatio="none"><path d="M0 10 Q 30 2, 60 10 T 120 10 T 180 10 T 240 10 T 300 10 T 360 10 T 420 10 T 480 10 T 540 10 T 600 10 T 660 10 T 720 10 T 780 10 T 840 10 T 900 10 T 960 10 T 1020 10 T 1080 10 T 1140 10 T 1200 10" fill="none" stroke="currentColor" stroke-width="1"/></svg>
+  </div>
+
+  <!-- ==================== BEST SELLERS ==================== -->
+  <section class="section section-warm" id="best-sellers">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="section-label">Best sellers</p>
+          <h2 class="section-title">Loved by people like <span class="serif-italic">you.</span></h2>
+          <p class="section-desc">A few favourites from the studio. Each one printed to order, just for you.</p>
+        </div>
+        <a href="pages/shop.html" class="btn btn-ghost btn-arrow">Shop all</a>
+      </div>
+      <div class="product-grid" id="bestSellerGrid">
+        <!-- rendered by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CUSTOM ORDER BANNER ==================== -->
+  <section class="custom-banner" id="custom-banner">
+    <div class="container custom-banner-inner">
+      <div class="custom-banner-visual">
+        <div class="custom-banner-card">
+          <div class="custom-banner-chat">
+            <div class="chat-bubble chat-bubble-in">
+              <span class="chat-label">You</span>
+              <p>Can you make a name keychain for "Aarav" in sage green?</p>
+            </div>
+            <div class="chat-bubble chat-bubble-out">
+              <span class="chat-label">Printora</span>
+              <p>Absolutely! 💚 Here's how it'll look. Want it matte or glossy?</p>
+            </div>
+            <div class="chat-bubble chat-bubble-in">
+              <span class="chat-label">You</span>
+              <p>Matte please. Love it!</p>
+            </div>
+          </div>
+          <div class="custom-banner-sample">
+            <svg viewBox="0 0 220 90" xmlns="http://www.w3.org/2000/svg" aria-label="Sample personalised name keychain">
+              <defs>
+                <linearGradient id="keychainGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" style="stop-color:#9fc0b2"/>
+                  <stop offset="100%" style="stop-color:#7fa99b"/>
+                </linearGradient>
+              </defs>
+              <circle cx="28" cy="45" r="10" fill="none" stroke="#bbb" stroke-width="2.5"/>
+              <circle cx="28" cy="45" r="4" fill="none" stroke="#bbb" stroke-width="1.5"/>
+              <rect x="38" y="25" width="155" height="40" rx="20" fill="url(#keychainGrad)"/>
+              <text x="115" y="52" font-family="'DM Serif Display', Georgia, serif" font-size="26" fill="#fff" text-anchor="middle">Aarav</text>
+            </svg>
+            <p class="custom-banner-sample-note">Your name. Your colour. Your thing.</p>
+          </div>
+        </div>
+      </div>
+      <div class="custom-banner-copy">
+        <p class="section-label">Make it yours</p>
+        <h2 class="section-title">Got an idea? <span class="serif-italic">Let's print it.</span></h2>
+        <p class="section-desc">Names, photos, logos, quirky gifts, or that one thing you can't find anywhere. We love custom orders. Tell us what you're imagining and we'll bring it to life, layer by layer.</p>
+        <ul class="check-list">
+          <li><span class="check-icon" aria-hidden="true">✓</span><span>Add a name, date, or message</span></li>
+          <li><span class="check-icon" aria-hidden="true">✓</span><span>Pick your colour and size</span></li>
+          <li><span class="check-icon" aria-hidden="true">✓</span><span>Share a reference photo or sketch</span></li>
+          <li><span class="check-icon" aria-hidden="true">✓</span><span>Get a quote on WhatsApp, no pressure</span></li>
+        </ul>
+        <div class="hero-actions">
+          <a href="pages/custom.html" class="btn btn-accent btn-arrow">Start a custom order</a>
+          <a href="https://www.instagram.com/printora.studios/" target="_blank" rel="noopener" class="btn btn-ghost btn-arrow">See our work on Instagram</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== NEW / FEATURED ROW ==================== -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="section-label">Fresh from the printer</p>
+          <h2 class="section-title">New & <span class="serif-italic">noteworthy.</span></h2>
+          <p class="section-desc">The latest things we've been printing. Made in small batches, with lots of love.</p>
+        </div>
+        <a href="pages/shop.html" class="btn btn-ghost btn-arrow">See everything</a>
+      </div>
+      <div class="product-grid product-grid-4" id="newLaunchGrid">
+        <!-- rendered by JS -->
+      </div>
+    </div>
+  </section>
+  <!-- ==================== THE PRINTORA WAY ==================== -->
+  <section class="section section-warm" id="printora-way">
+    <div class="container">
+      <div class="section-head center">
+        <div>
+          <p class="section-label">The Printora Way</p>
+          <h2 class="section-title">Small studio. <span class="serif-italic">Big care.</span></h2>
+          <p class="section-desc">We're not a factory. We're a small maker studio that believes everyday things should feel a little more personal.</p>
+        </div>
+      </div>
+      <div class="values-grid">
+        <div class="value-card">
+          <div class="value-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/><circle cx="12" cy="12" r="3"/></svg>
+          </div>
+          <h3 class="value-title">Made to order</h3>
+          <p class="value-text">We print your piece when you order it. That means less waste, more care, and something made just for you.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.5-10.2-8.7C-0.4 8.6 1 4.6 4.2 2.8 6.8 1.3 10 2 12 4.2c2-2.2 5.2-2.9 7.8-1.4 3.2 1.8 4.6 5.8 2.4 9.5C19.5 16.5 12 21 12 21z"/></svg>
+          </div>
+          <h3 class="value-title">Thoughtfully made</h3>
+          <p class="value-text">Every print is checked by hand. The little layer lines? That's the signature of something real, not mass-produced.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <h3 class="value-title">Fast, friendly support</h3>
+          <p class="value-text">Real humans, real replies. DM us on Instagram or WhatsApp and we'll help you pick, personalise, or track your order.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l1-5h16l1 5"/><path d="M3 9a2 2 0 1 0 4 0 2 2 0 1 0 4 0 2 2 0 1 0 4 0 2 2 0 1 0 4 0"/><path d="M5 11v10h14V11"/><path d="M10 21v-6h4v6"/></svg>
+          </div>
+          <h3 class="value-title">Proudly Indian</h3>
+          <p class="value-text">Designed and printed in India, packed with care, and shipped across the country. Supporting small feels good.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOUNDER NOTE ==================== -->
+  <section class="section founder-section">
+    <div class="container founder-grid">
+      <div class="founder-media">
+        <div class="founder-photo-frame">
+          <div class="founder-photo-placeholder">
+            <img src="gift.png" alt="The Printora gift mark" class="founder-logo-mark">
+            <p class="founder-photo-note">Replace this with a photo of the founder or studio.</p>
+          </div>
+          <div class="founder-badge">
+            <span class="founder-badge-top">Printed with love</span>
+            <span class="founder-badge-bottom">in India</span>
+          </div>
+        </div>
+      </div>
+      <div class="founder-copy">
+        <p class="section-label">A note from the studio</p>
+        <h2 class="section-title">Made with <span class="serif-italic">purpose.</span></h2>
+        <p class="founder-quote">"Printora started with a simple idea: the best gifts are the ones that feel personal. I wanted to make things that carry a bit of thought, a bit of fun, and a lot of heart."</p>
+        <p class="founder-text">Every piece you see here is printed layer by layer in our small studio. We take the time to get the details right, because we know it's not just a product &mdash; it's a gift, a desk companion, or a little piece of your story.</p>
+        <p class="founder-text">Thank you for supporting a small Indian maker studio. It truly means the world.</p>
+        <div class="founder-sig">
+          <span class="founder-sig-name">The Printora Studio</span>
+          <span class="founder-sig-handle"><a href="https://www.instagram.com/printora.studios/" target="_blank" rel="noopener">@printora.studios</a></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="layer-divider layer-divider-soft" aria-hidden="true">
+    <svg viewBox="0 0 1200 20" preserveAspectRatio="none"><path d="M0 10 Q 30 2, 60 10 T 120 10 T 180 10 T 240 10 T 300 10 T 360 10 T 420 10 T 480 10 T 540 10 T 600 10 T 660 10 T 720 10 T 780 10 T 840 10 T 900 10 T 960 10 T 1020 10 T 1080 10 T 1140 10 T 1200 10" fill="none" stroke="currentColor" stroke-width="1"/></svg>
+  </div>
+
+  <!-- ==================== FAQ ==================== -->
+  <section class="section" id="faq">
+    <div class="container faq-layout">
+      <div class="faq-intro">
+        <p class="section-label">Good to know</p>
+        <h2 class="section-title">Questions? <span class="serif-italic">We've got you.</span></h2>
+        <p class="section-desc">A few quick answers. If you don't see yours, just drop us a message &mdash; we're friendly, promise.</p>
+        <a href="pages/contact.html" class="btn btn-ghost btn-arrow" style="margin-top:24px;">Contact us</a>
+      </div>
+      <div class="faq-list" data-accordion-group>
+        <details class="accordion">
+          <summary class="accordion-trigger">What is 3D printing, and will my product have lines? <span class="acc-icon" aria-hidden="true"></span></summary>
+          <div class="accordion-body"><p>3D printing builds objects layer by layer (that's where our name comes from!). You may notice fine layer lines on the surface &mdash; they're a natural, beautiful part of the process and a sign that your piece was truly made, not mass-moulded.</p></div>
+        </details>
+        <details class="accordion">
+          <summary class="accordion-trigger">Do you take custom orders? <span class="acc-icon" aria-hidden="true"></span></summary>
+          <div class="accordion-body"><p>Yes, we love them! Names, photos, logos, unique gifts &mdash; tell us your idea through our <a href="pages/custom.html">Custom Studio</a> or DM us on <a href="https://www.instagram.com/printora.studios/" target="_blank" rel="noopener">Instagram</a>. We'll share a quote and timeline before printing.</p></div>
+        </details>
+        <details class="accordion">
+          <summary class="accordion-trigger">How long does an order take? <span class="acc-icon" aria-hidden="true"></span></summary>
+          <div class="accordion-body"><p>Since every piece is made to order, we usually print and dispatch within 3&ndash;5 business days. Delivery time depends on your location. Custom orders may take a little longer &mdash; we'll confirm the timeline with you.</p></div>
+        </details>
+        <details class="accordion">
+          <summary class="accordion-trigger">Where do you ship? <span class="acc-icon" aria-hidden="true"></span></summary>
+          <div class="accordion-body"><p>We ship across India through Shiprocket / BlueDart partner couriers. You'll get a tracking link once your order is on its way.</p></div>
+        </details>
+        <details class="accordion">
+          <summary class="accordion-trigger">How do I pay? <span class="acc-icon" aria-hidden="true"></span></summary>
+          <div class="accordion-body"><p>For now, orders are confirmed over WhatsApp. After you place an order, we'll share payment options (like UPI or a payment link) and confirm everything before printing. A full online checkout can be added later.</p></div>
+        </details>
+        <details class="accordion">
+          <summary class="accordion-trigger">Can I return or exchange an item? <span class="acc-icon" aria-hidden="true"></span></summary>
+          <div class="accordion-body"><p>Because each piece is made to order, we don't accept returns for change of mind. But if something arrives damaged or incorrect, we'll make it right. Please read our <a href="pages/refund.html">Refund & Exchange policy</a> for details.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+  <!-- ==================== INSTAGRAM / COMMUNITY ==================== -->
+  <section class="section section-ink instagram-section">
+    <div class="container instagram-inner">
+      <div class="instagram-copy">
+        <p class="section-label">Follow the journey</p>
+        <h2 class="section-title">See what's printing <span class="serif-italic">on the gram.</span></h2>
+        <p class="section-desc">New drops, behind-the-scenes, custom orders, and a lot of satisfying print videos. Come say hi.</p>
+        <a href="https://www.instagram.com/printora.studios/" target="_blank" rel="noopener" class="btn btn-accent btn-arrow">@printora.studios</a>
+      </div>
+      <div class="instagram-grid" aria-label="Instagram preview placeholders">
+        <a class="insta-tile" href="https://www.instagram.com/printora.studios/" target="_blank" rel="noopener" aria-label="View on Instagram">
+          <div class="insta-placeholder"><span class="insta-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg></span><span>Studio moments</span></div>
+        </a>
+        <a class="insta-tile" href="https://www.instagram.com/printora.studios/" target="_blank" rel="noopener" aria-label="View on Instagram">
+          <div class="insta-placeholder insta-placeholder-alt"><span class="insta-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg></span><span>Custom orders</span></div>
+        </a>
+        <a class="insta-tile" href="https://www.instagram.com/printora.studios/" target="_blank" rel="noopener" aria-label="View on Instagram">
+          <div class="insta-placeholder"><span class="insta-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg></span><span>Fresh prints</span></div>
+        </a>
+        <a class="insta-tile" href="https://www.instagram.com/printora.studios/" target="_blank" rel="noopener" aria-label="View on Instagram">
+          <div class="insta-placeholder insta-placeholder-warm"><span class="insta-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg></span><span>Behind the scenes</span></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== NEWSLETTER ==================== -->
+  <section class="section newsletter-section">
+    <div class="container newsletter-inner">
+      <div class="newsletter-copy">
+        <p class="section-label">Stay in the loop</p>
+        <h2 class="section-title">Get the good stuff. <span class="serif-italic">No spam.</span></h2>
+        <p class="section-desc">New drops, limited colours, and the occasional sweet offer. Straight to your inbox.</p>
+      </div>
+      <div class="newsletter-form-wrap">
+        <form class="newsletter-form" id="newsletterForm">
+          <label class="sr-only" for="newsletterEmail">Email address</label>
+          <input type="email" id="newsletterEmail" name="email" placeholder="Enter your email" required>
+          <button type="submit" class="btn btn-primary">Subscribe</button>
+        </form>
+        <p class="form-status" id="newsletterStatus" aria-live="polite"></p>
+        <p class="newsletter-note">By subscribing, you agree to hear from us occasionally. Unsubscribe anytime.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand footer-brand-link" href="index.html">
+            <img src="gift.png" alt="Printora logo" class="brand-logo" width="42" height="42">
+            <span class="brand-name">PRINTORA</span>
+          </a>
+          <p class="footer-tagline">Thoughtful things, printed layer by layer.</p>
+          <p class="footer-small">A small 3D-printing studio based in India, making gifts and custom pieces with care.</p>
+          <div class="footer-socials">
+            <a class="social-link" href="https://www.instagram.com/printora.studios/" target="_blank" rel="noopener" aria-label="Instagram">
+              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg>
+            </a>
+            <a class="social-link" href="https://wa.me/91XXXXXXXXXX" target="_blank" rel="noopener" aria-label="WhatsApp" id="footerWhatsApp">
+              <svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.2-5.4A8.4 8.4 0 1 1 21 11.5z"/><path d="M9 8.5c.2-.5.4-.5.6-.5h.5c.2 0 .4 0 .6.4l.8 1.8c.1.2.1.4 0 .6l-.3.5c-.1.2-.3.4-.1.7.3.5.8 1 1.4 1.5.7.5 1.3.7 1.8.8.2 0 .4 0 .6-.2l.5-.6c.2-.2.4-.2.6-.1l1.8.8c.2.1.4.3.4.5v.5c0 .3-.1.7-.5 1-.4.3-1 .6-2 .5-1.2-.1-2.8-.7-4.5-2.2-1.7-1.5-2.8-3.4-3.1-4.4-.3-1 0-1.6.3-2z"/></svg>
+            </a>
+            <a class="social-link" href="mailto:hello@printora.studio" aria-label="Email" id="footerEmail">
+              <svg viewBox="0 0 24 24"><path d="M4 6h16v12H4z"/><path d="M22 6l-10 7L2 6"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="footer-heading">Shop</h4>
+          <ul class="footer-links">
+            <li><a href="pages/shop.html">All Products</a></li>
+            <li><a href="pages/shop.html?category=Desk%20%26%20Organisers">Desk &amp; Organisers</a></li>
+            <li><a href="pages/shop.html?category=Lamps%20%26%20Decor">Lamps &amp; Decor</a></li>
+            <li><a href="pages/shop.html?category=Keychains%20%26%20Name%20Tags">Keychains &amp; Name Tags</a></li>
+            <li><a href="pages/shop.html?category=Gifts">Gifts</a></li>
+            <li><a href="pages/custom.html">Custom Orders</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="footer-heading">Help</h4>
+          <ul class="footer-links">
+            <li><a href="https://www.shiprocket.in/shipment-tracking/" target="_blank" rel="noopener">Track Order</a></li>
+            <li><a href="pages/shipping.html">Shipping Policy</a></li>
+            <li><a href="pages/refund.html">Refund &amp; Exchange</a></li>
+            <li><a href="pages/privacy.html">Privacy Policy</a></li>
+            <li><a href="pages/terms.html">Terms &amp; Conditions</a></li>
+            <li><a href="pages/contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="footer-heading">Get in touch</h4>
+          <ul class="footer-contact">
+            <li><span class="footer-contact-label">WhatsApp</span><a href="https://wa.me/91XXXXXXXXXX" id="footerWhatsAppText">+91 XXXXX XXXXX</a></li>
+            <li><span class="footer-contact-label">Email</span><a href="mailto:hello@printora.studio" id="footerEmailText">hello@printora.studio</a></li>
+            <li><span class="footer-contact-label">Location</span><span id="footerLocation">India</span></li>
+            <li><span class="footer-contact-label">Instagram</span><a href="https://www.instagram.com/printora.studios/" target="_blank" rel="noopener">@printora.studios</a></li>
+          </ul>
+          <p class="footer-note">We usually reply within 24 hours.</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copy">&copy; 2026 Printora Studio. All rights reserved.</p>
+        <p class="footer-made">Printed with <span aria-label="love">♥</span> in India <span class="footer-made-dot">·</span> <span class="footer-made-sub">layer by layer</span></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp button -->
+  <a class="wa-float" id="waFloat" href="https://wa.me/91XXXXXXXXXX" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.2-5.4A8.4 8.4 0 1 1 21 11.5z" fill="currentColor" stroke="none"/><path d="M9 8.5c.2-.5.4-.5.6-.5h.5c.2 0 .4 0 .6.4l.8 1.8c.1.2.1.4 0 .6l-.3.5c-.1.2-.3.4-.1.7.3.5.8 1 1.4 1.5.7.5 1.3.7 1.8.8.2 0 .4 0 .6-.2l.5-.6c.2-.2.4-.2.6-.1l1.8.8c.2.1.4.3.4.5v.5c0 .3-.1.7-.5 1-.4.3-1 .6-2 .5-1.2-.1-2.8-.7-4.5-2.2-1.7-1.5-2.8-3.4-3.1-4.4-.3-1 0-1.6.3-2z" fill="#fff" stroke="none"/></svg>
+  </a>
+
+  <script src="js/config.js"></script>
+  <script src="js/products-data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='800' height='1000' viewBox='0 0 800 1000'>
+<defs>
+  <linearGradient id='g' x1='0' y1='0' x2='0.3' y2='1'><stop offset='0%' stop-color='#f6f1ea'/><stop offset='100%' stop-color='#e8dfd2'/></linearGradient>
+  <pattern id='grain' x='0' y='0' width='6' height='6' patternUnits='userSpaceOnUse'><line x1='0' y1='6' x2='6' y2='6' stroke='#000' stroke-opacity='0.03' stroke-width='0.6'/></pattern>
+</defs>
+<rect width='800' height='1000' fill='url(#g)'/>
+<rect width='800' height='1000' fill='url(#grain)'/>
+
+<g fill='none' stroke='#5a5550' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'>
+  <path d='M400 360 C360 320 290 330 290 400 C290 460 340 500 400 560 C460 500 510 460 510 400 C510 330 440 320 400 360 Z'/>
+  <path d='M400 390 C370 360 320 368 320 418 C320 462 355 492 400 535 C445 492 480 462 480 418 C480 368 430 360 400 390 Z' stroke-dasharray='6 4' opacity='0.6'/>
+  <path d='M560 600 L620 540 L640 560 L580 620 Z'/>
+</g>
+<text x='400' y='780' font-family='Georgia,serif' font-size='22' fill='#8a8178' text-anchor='middle' letter-spacing='4'>CUSTOM COOKIE CUTTER</text>
+<text x='400' y='810' font-family='Arial,sans-serif' font-size='11' fill='#a9a196' text-anchor='middle' letter-spacing='3'>PLACEHOLDER PRODUCT IMAGE</text>
+</svg>
