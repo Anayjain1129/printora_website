@@ -1,0 +1,14 @@
+{
+  "cleanUrls": true,
+  "rewrites": [
+    { "source": "/about", "destination": "/pages/about" },
+    { "source": "/contact", "destination": "/pages/contact" },
+    { "source": "/custom", "destination": "/pages/custom" },
+    { "source": "/privacy", "destination": "/pages/privacy" },
+    { "source": "/product", "destination": "/pages/product" },
+    { "source": "/refund", "destination": "/pages/refund" },
+    { "source": "/shipping", "destination": "/pages/shipping" },
+    { "source": "/shop", "destination": "/pages/shop" },
+    { "source": "/terms", "destination": "/pages/terms" }
+  ]
+}

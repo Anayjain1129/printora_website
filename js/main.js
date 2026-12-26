@@ -58,8 +58,7 @@
   async function loadProducts() {
     // Try fetching products.json (works on a server / Live Server / deployed)
     try {
-      const base = getBasePath();
-      const res = await fetch(base + 'products.json', { cache: 'no-store' });
+      const res = await fetch('/products.json', { cache: 'no-store' });
       if (res.ok) {
         PRODUCTS = await res.json();
         return PRODUCTS;
@@ -73,10 +72,8 @@
   }
 
   function getBasePath() {
-    // Determine base path relative to current page
-    const path = window.location.pathname;
-    if (path.includes('/pages/')) return '../';
-    return './';
+    // Clean URLs are served from root-absolute paths (/, /shop, /refund, ...)
+    return '/';
   }
 
   function getProductById(id) {
@@ -220,7 +217,7 @@
           </div>
           <p class="cart-empty-title">Your cart is empty</p>
           <p class="cart-empty-text">Looks like you haven't added anything yet. Let's find something you'll love.</p>
-          <a href="${getBasePath()}pages/shop.html" class="btn btn-primary btn-sm">Start shopping</a>
+          <a href="${getBasePath()}shop" class="btn btn-primary btn-sm">Start shopping</a>
         </div>`;
       if (subtotal) subtotal.textContent = money(0);
       return;
@@ -414,7 +411,7 @@
     return `
       <article class="product-card" data-product-id="${p.id}" data-category="${escapeHtml(p.category)}">
         <div class="product-media">
-          <a href="${base}pages/product.html?id=${encodeURIComponent(p.id)}" class="product-media-link" aria-label="View ${escapeHtml(p.name)}">
+          <a href="${base}product?id=${encodeURIComponent(p.id)}" class="product-media-link" aria-label="View ${escapeHtml(p.name)}">
             <div class="product-visual ${isPhotoFile(p.images[0]) ? 'is-photo tint-active' : ''}" data-visual-for="${p.id}" style="--tint:${(p.colours&&p.colours[0]) || '#e8e0d6'}">
               <img src="${base}${escapeHtml(p.images[0])}" alt="${escapeHtml(p.name)}" loading="lazy">
             </div>
@@ -428,7 +425,7 @@
         </div>
         <div class="product-info">
           <p class="product-category">${escapeHtml(p.category)}</p>
-          <h3 class="product-name"><a href="${base}pages/product.html?id=${encodeURIComponent(p.id)}">${escapeHtml(p.name)}</a></h3>
+          <h3 class="product-name"><a href="${base}product?id=${encodeURIComponent(p.id)}">${escapeHtml(p.name)}</a></h3>
           <div class="product-price">
             <span class="price-current">${money(p.salePrice || p.price)}</span>
             ${hasSale ? `<span class="price-compare">${money(p.price)}</span>` : ''}
@@ -532,7 +529,7 @@
           </div>
           <button class="btn btn-primary" id="qvAdd">Add to cart</button>
         </div>
-        <a class="qv-link" href="${base}pages/product.html?id=${encodeURIComponent(p.id)}">View full details →</a>
+        <a class="qv-link" href="${base}product?id=${encodeURIComponent(p.id)}">View full details →</a>
       </div>`;
 
     let selectedColour = (p.colours && p.colours[0]) || '';
@@ -586,10 +583,10 @@
     const grid = qs('#categoryGrid');
     if (!grid) return;
     const cats = [
-      { name: 'Desk & Organisers', desc: 'Tidy, but make it nice', img: 'assets/images/cat-desk.svg', link: 'pages/shop.html?category=Desk%20%26%20Organisers' },
-      { name: 'Lamps & Decor', desc: 'Warm glows, cosy corners', img: 'assets/images/cat-lamps.svg', link: 'pages/shop.html?category=Lamps%20%26%20Decor' },
-      { name: 'Keychains & Name Tags', desc: 'Small, personal, perfect', img: 'assets/images/cat-keychains.svg', link: 'pages/shop.html?category=Keychains%20%26%20Name%20Tags' },
-      { name: 'Gifts', desc: 'For the ones who matter', img: 'assets/images/cat-gifts.svg', link: 'pages/shop.html?category=Gifts' }
+      { name: 'Desk & Organisers', desc: 'Tidy, but make it nice', img: 'assets/images/cat-desk.svg', link: 'shop?category=Desk%20%26%20Organisers' },
+      { name: 'Lamps & Decor', desc: 'Warm glows, cosy corners', img: 'assets/images/cat-lamps.svg', link: 'shop?category=Lamps%20%26%20Decor' },
+      { name: 'Keychains & Name Tags', desc: 'Small, personal, perfect', img: 'assets/images/cat-keychains.svg', link: 'shop?category=Keychains%20%26%20Name%20Tags' },
+      { name: 'Gifts', desc: 'For the ones who matter', img: 'assets/images/cat-gifts.svg', link: 'shop?category=Gifts' }
     ];
     grid.innerHTML = cats.map(c => `
       <a class="category-card" href="${getBasePath()}${c.link}">
@@ -666,7 +663,7 @@
     if (!wrap) return;
     const id = getParam('id');
     const p = getProductById(id) || PRODUCTS[0];
-    if (!p) { wrap.innerHTML = '<p>Product not found. <a href="shop.html">Back to shop</a></p>'; return; }
+    if (!p) { wrap.innerHTML = '<p>Product not found. <a href="/shop">Back to shop</a></p>'; return; }
 
     document.title = `${p.name} | Printora`;
     const metaDesc = qs('meta[name="description"]');
@@ -692,7 +689,7 @@
         </div>
       </div>
       <div class="pd-info">
-        <p class="breadcrumb"><a href="../index.html">Home</a> / <a href="shop.html">Shop</a> / <a href="shop.html?category=${encodeURIComponent(p.category)}">${escapeHtml(p.category)}</a></p>
+        <p class="breadcrumb"><a href="/">Home</a> / <a href="/shop">Shop</a> / <a href="/shop?category=${encodeURIComponent(p.category)}">${escapeHtml(p.category)}</a></p>
         <p class="product-category">${escapeHtml(p.category)}</p>
         <h1 class="pd-title">${escapeHtml(p.name)}</h1>
         <div class="product-price pd-price">
@@ -722,7 +719,7 @@
           <span class="pd-personalise-icon" aria-hidden="true">✎</span>
           <div>
             <strong>This one can be personalised.</strong>
-            <p>Add a name, text, or note at checkout on WhatsApp, or <a href="custom.html">use the Custom Studio</a>.</p>
+            <p>Add a name, text, or note at checkout on WhatsApp, or <a href="/custom">use the Custom Studio</a>.</p>
           </div>
         </div>` : ''}
 
@@ -751,7 +748,7 @@
           </details>
           <details class="accordion">
             <summary class="accordion-trigger">Shipping & returns <span class="acc-icon" aria-hidden="true"></span></summary>
-            <div class="accordion-body"><p>We ship across India via Shiprocket / BlueDart partners. Since items are made to order, we accept returns only for damaged or incorrect items. Please see our <a href="shipping.html">Shipping</a> and <a href="refund.html">Refund</a> policies.</p></div>
+            <div class="accordion-body"><p>We ship across India via Shiprocket / BlueDart partners. Since items are made to order, we accept returns only for damaged or incorrect items. Please see our <a href="/shipping">Shipping</a> and <a href="/refund">Refund</a> policies.</p></div>
           </details>
           <details class="accordion">
             <summary class="accordion-trigger">Need help? <span class="acc-icon" aria-hidden="true"></span></summary>
@@ -938,9 +935,10 @@
     qsa('.nav-links a, .mobile-nav-links a').forEach(a => {
       const href = (a.getAttribute('href') || '').toLowerCase();
       if (!href || href.startsWith('http') || href.startsWith('#')) return;
-      const normalizedHref = href.replace('../','').replace('./','');
-      const isHome = (path.endsWith('/') || path.endsWith('index.html')) && (normalizedHref === 'index.html');
-      const match = !isHome && path.includes(normalizedHref.replace('pages/',''));
+      const normalizedHref = href.replace(/\.html$/, '').replace(/\/+$/, '') || '/';
+      const isHome = (path === '/' || path === '/index' || path.endsWith('/index.html')) && normalizedHref === '/';
+      const match = !isHome && normalizedHref !== '/' &&
+        (path === normalizedHref || path.startsWith(normalizedHref + '/'));
       if (isHome || match) a.classList.add('active');
       else if (!isHome) a.classList.remove('active');
     });
