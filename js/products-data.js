@@ -1,4 +1,6 @@
-/* Editable product data mirror. Keep in sync with products.json.\n   The site loads products.json when served over HTTP, and falls back to this file when opened as file:// */\nwindow.PRINTORA_PRODUCTS = [
+/* Editable product data mirror. Keep in sync with products.json.
+   The site loads products.json when served over HTTP, and falls back to this file when opened as file:// */
+window.PRINTORA_PRODUCTS = [
   {
     "id": "desk-organizer-arc",
     "name": "Arc Desk Organizer",
@@ -49,7 +51,13 @@
     "salePrice": 1199,
     "colours": ["#F7F3EE", "#F6D9A8"],
     "colourNames": ["Warm White", "Soft Glow"],
-    "images": ["assets/images/product-lithophane.svg"],
+    "images": [
+      "assets/lithophane/1.webp",
+      "assets/lithophane/2025-08-13_e2fc65679d015.webp",
+      "assets/lithophane/2025-08-13_e3d817dcef7bb8.webp",
+      "assets/lithophane/2025-08-13_b2eadaa7ed2b2.webp",
+      "assets/lithophane/2025-08-13_121d3284174ae8.webp"
+    ],
     "description": "Your favourite photo, turned into a glowing keepsake. We print your image as a lithophane that comes alive when lit. A truly personal gift.",
     "tags": ["bestseller", "custom", "gift"],
     "badge": "Make it yours",
@@ -223,5 +231,4 @@
     "badge": "Little gift",
     "personalizable": false
   }
-]
-;\n
+];

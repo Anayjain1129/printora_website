@@ -16,6 +16,7 @@
   const money = (n) => `Rs. ${Number(n).toLocaleString('en-IN')}`;
   const slugify = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
   const getParam = (key) => new URLSearchParams(window.location.search).get(key);
+  const isPhotoFile = (path) => /\.(webp|jpe?g|png|avif)(\?|$)/i.test(path || '');
 
   function escapeHtml(str) {
     return String(str ?? '')
@@ -227,7 +228,7 @@
 
     body.innerHTML = cart.map(item => `
       <div class="cart-item">
-        <div class="cart-item-img">
+        <div class="cart-item-img ${isPhotoFile(item.image) ? 'is-photo' : ''}">
           <img src="${getBasePath()}${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}" loading="lazy">
         </div>
         <div class="cart-item-info">
@@ -414,7 +415,7 @@
       <article class="product-card" data-product-id="${p.id}" data-category="${escapeHtml(p.category)}">
         <div class="product-media">
           <a href="${base}pages/product.html?id=${encodeURIComponent(p.id)}" class="product-media-link" aria-label="View ${escapeHtml(p.name)}">
-            <div class="product-visual" data-visual-for="${p.id}" style="--tint:${(p.colours&&p.colours[0]) || '#e8e0d6'}">
+            <div class="product-visual ${isPhotoFile(p.images[0]) ? 'is-photo tint-active' : ''}" data-visual-for="${p.id}" style="--tint:${(p.colours&&p.colours[0]) || '#e8e0d6'}">
               <img src="${base}${escapeHtml(p.images[0])}" alt="${escapeHtml(p.name)}" loading="lazy">
             </div>
           </a>
@@ -507,7 +508,7 @@
 
     content.innerHTML = `
       <div class="qv-media">
-        <div class="product-visual tint-active" id="qvVisual" style="--tint:${(p.colours&&p.colours[0])||'#e8e0d6'}">
+        <div class="product-visual tint-active ${isPhotoFile(p.images[0]) ? 'is-photo' : ''}" id="qvVisual" style="--tint:${(p.colours&&p.colours[0])||'#e8e0d6'}">
           <img src="${base}${escapeHtml(p.images[0])}" alt="${escapeHtml(p.name)}">
         </div>
       </div>
@@ -680,12 +681,12 @@
 
     wrap.innerHTML = `
       <div class="pd-gallery">
-        <div class="pd-main-visual product-visual tint-active" id="pdVisual" style="--tint:${(p.colours&&p.colours[0])||'#e8e0d6'}">
+        <div class="pd-main-visual product-visual tint-active ${isPhotoFile(p.images[0]) ? 'is-photo' : ''}" id="pdVisual" style="--tint:${(p.colours&&p.colours[0])||'#e8e0d6'}">
           <img src="${base}${escapeHtml(p.images[0])}" alt="${escapeHtml(p.name)}" id="pdMainImg">
         </div>
         <div class="pd-thumbs">
           ${(p.images||[]).map((img, i) => `
-            <button class="pd-thumb ${i===0?'active':''}" data-thumb="${base}${escapeHtml(img)}" aria-label="Image ${i+1}">
+            <button class="pd-thumb ${i===0?'active':''} ${isPhotoFile(img) ? 'is-photo' : ''}" data-thumb="${base}${escapeHtml(img)}" aria-label="Image ${i+1}">
               <img src="${base}${escapeHtml(img)}" alt="${escapeHtml(p.name)} view ${i+1}" loading="lazy">
             </button>`).join('')}
         </div>
@@ -778,7 +779,10 @@
       btn.addEventListener('click', () => {
         qsa('[data-thumb]', wrap).forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
-        qs('#pdMainImg').src = btn.dataset.thumb;
+        const pdVisualEl = qs('#pdVisual');
+        const pdMainImgEl = qs('#pdMainImg');
+        pdMainImgEl.src = btn.dataset.thumb;
+        pdVisualEl.classList.toggle('is-photo', isPhotoFile(btn.dataset.thumb));
       });
     });
     qs('#pdDec').addEventListener('click', () => { if (qty > 1) { qty--; qs('#pdQty').textContent = qty; } });
