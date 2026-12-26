@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fbf8f4" id="themeColorMeta">
   <title>Contact | Printora</title>
   <meta name="description" content="Get in touch with Printora for orders, custom prints, or questions. We're happy to help.">
   <link rel="icon" type="image/png" href="/gift.png">
@@ -17,6 +18,8 @@
           t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
         }
         document.documentElement.dataset.theme = t;
+        var meta = document.getElementById('themeColorMeta');
+        if (meta) meta.content = t === 'dark' ? '#131211' : '#fbf8f4';
       } catch (e) {}
     })();
   </script>
@@ -107,7 +110,9 @@
   <!-- ==================== GIANT BRAND SIGN ==================== -->
   <section class="brand-sign" aria-label="printora studios">
     <div class="brand-sign-stage">
-      <span class="brand-sign-text" id="brandSignText">printora studios</span>
+      <div class="brand-sign-slab" id="brandSignSlab" data-text="printora studios">
+        <span class="brand-sign-text" id="brandSignText">printora studios</span>
+      </div>
     </div>
   </section>
 

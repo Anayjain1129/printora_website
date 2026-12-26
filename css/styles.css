@@ -9,7 +9,7 @@
   --ink: #1a1a1a;
   --ink-soft: #3d3d3d;
   --ink-muted: #666666;
-  --ink-faint: #8c847a;
+  --ink-faint: #736a60;
   --paper: #fbf8f4;
   --paper-warm: #f3ede4;
   --white: #ffffff;
@@ -49,7 +49,7 @@
   --status-error-bg: #fbefef;
   --status-error-text: #a33f3f;
   --status-error-border: #ecd2d2;
-  --glow-a: rgba(217, 119, 87, 0.22);
+  --glow-a: rgba(var(--accent-rgb), 0.22);
   --glow-b: rgba(127, 169, 155, 0.18);
   --glow-c: rgba(200, 169, 122, 0.16);
   --ink-section: #1f1e1c;
@@ -59,9 +59,9 @@
   --on-ink: #f5f1eb;
 
   /* Accent (filament / warm maker tone) */
-  --accent: #d97757;
-  --accent-rgb: 217, 119, 87;
-  --accent-dark: #c46343;
+  --accent: #b55536;
+  --accent-rgb: 181, 85, 54;
+  --accent-dark: #a64b30;
   --accent-pale: #fbeee9;
   --accent-line: #f0d8cf;
   --sage: #7fa99b;
@@ -89,7 +89,7 @@
   --ink: #f4efe8;
   --ink-soft: #dcd5cb;
   --ink-muted: #a59d92;
-  --ink-faint: #7f776e;
+  --ink-faint: #948c82;
   --paper: #131211;
   --paper-warm: #1c1a18;
   --line: #332f2b;
@@ -127,13 +127,14 @@
   --status-error-bg: #332020;
   --status-error-text: #e89595;
   --status-error-border: #503030;
-  --glow-a: rgba(232, 144, 110, 0.28);
+  --glow-a: rgba(var(--accent-rgb), 0.28);
   --glow-b: rgba(127, 169, 155, 0.22);
   --glow-c: rgba(200, 169, 122, 0.16);
   --ink-section: #1f1e1c;
   --ink-section-text: #f5f1eb;
   --ink-section-accent: #e3a487;
   --ink-section-muted: #cfc8bd;
+  --on-ink: #f5f1eb;
 
   --accent: #e8906e;
   --accent-rgb: 232, 144, 110;
@@ -159,6 +160,7 @@ body {
   background: var(--paper);
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 img, svg { display: block; max-width: 100%; }
 a { color: inherit; text-decoration: none; }
@@ -258,9 +260,9 @@ figure { margin: 0; }
   color: var(--ink);
   border-color: var(--ink);
 }
-.btn-outline:hover { background: var(--ink); color: var(--white); }
+.btn-outline:hover { background: var(--ink); color: var(--btn-primary-text); }
 .btn-ghost {
-  padding: 10px 0;
+  padding: 10px 0 4px;
   border: none;
   border-bottom: 1.5px solid var(--ink);
   border-radius: 0;
@@ -1686,8 +1688,9 @@ figure { margin: 0; }
 [data-theme="dark"] .theme-toggle .icon-sun { opacity: 0; transform: translateY(-10px) rotate(45deg) scale(0.7); }
 .theme-toggle:hover { background: var(--accent-pale); border-color: var(--accent-line); color: var(--accent-dark); }
 
-/* Pill buttons with subtle lift & sheen */
-.btn { border-radius: 999px; position: relative; overflow: hidden; }
+/* Pill buttons with subtle lift & sheen (ghost links keep a straight underline) */
+.btn { position: relative; overflow: hidden; }
+.btn:not(.btn-ghost) { border-radius: 999px; }
 .btn-primary, .btn-accent { box-shadow: 0 6px 18px rgba(var(--shadow-rgb), 0.12); }
 .btn-primary::before, .btn-accent::before {
   content: '';
@@ -1892,13 +1895,24 @@ figure { margin: 0; }
 }
 .instagram-inner { position: relative; z-index: 1; }
 
-/* ============ Giant brand sign above footer ============ */
+/* ============ Giant brand sign above footer (hover-tilted 3D sign) ============ */
 .brand-sign {
+  position: relative;
   background: #0a0a0a;
   color: #ffffff;
   padding: clamp(56px, 8vw, 120px) 0;
   overflow: hidden;
 }
+.brand-sign::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(460px circle at var(--mx, 50%) var(--my, 50%), rgba(232, 144, 110, 0.14), transparent 68%);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+.brand-sign:hover::before { opacity: 1; }
 .brand-sign-stage {
   perspective: 900px;
   width: 100%;
@@ -1907,7 +1921,8 @@ figure { margin: 0; }
   align-items: center;
   justify-content: center;
 }
-.brand-sign-text {
+.brand-sign-slab {
+  position: relative;
   display: inline-block;
   font-family: 'Inter Tight', var(--font-body);
   font-weight: 900;
@@ -1919,9 +1934,24 @@ figure { margin: 0; }
   color: #ffffff;
   transform-origin: center center;
   transform-style: preserve-3d;
-  backface-visibility: hidden;
   will-change: transform;
   user-select: none;
+}
+/* Offset backplate gives the letters real depth when tilted */
+.brand-sign-slab::before {
+  content: attr(data-text);
+  position: absolute;
+  left: 0; top: 0;
+  color: #2a2724;
+  transform: translateZ(-14px) translate(5px, 7px);
+  text-shadow: 0 0 24px rgba(0, 0, 0, 0.85);
+  pointer-events: none;
+}
+.brand-sign-text {
+  position: relative;
+  display: inline-block;
+  transform: translateZ(0);
+  text-shadow: 0 12px 34px rgba(0, 0, 0, 0.5);
 }
 
 /* Announcement bar subtle sheen */

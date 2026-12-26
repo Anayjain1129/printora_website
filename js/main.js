@@ -951,6 +951,8 @@
     const sync = (theme) => {
       const dark = theme === 'dark';
       root.dataset.theme = dark ? 'dark' : 'light';
+      const meta = qs('#themeColorMeta');
+      if (meta) meta.content = dark ? '#131211' : '#fbf8f4';
       if (btn) {
         btn.setAttribute('aria-pressed', String(dark));
         btn.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
@@ -988,16 +990,17 @@
     qsa('[data-reveal]').forEach(el => observer.observe(el));
   }
 
-  /* -------------------- Giant brand sign (3D sway) -------------------- */
+  /* -------------------- Giant brand sign (hover-tilted 3D sign) -------------------- */
   function initBrandSign() {
+    const slab = qs('#brandSignSlab');
     const text = qs('#brandSignText');
     const sign = qs('.brand-sign');
-    if (!text || !sign) return;
-    const stage = text.parentElement;
+    if (!slab || !text || !sign) return;
+    const stage = slab.parentElement;
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const PERIOD = 8000;
-    const TAU = Math.PI * 2;
-    let raf = 0, last = 0, elapsed = 0, visible = false;
+    const cur = { ry: 0, rz: 0, sx: 0 };
+    const target = { ry: 0, rz: 0, sx: 0 };
+    let raf = 0;
 
     function fit() {
       const style = getComputedStyle(stage);
@@ -1005,35 +1008,55 @@
       const available = stage.clientWidth - pad;
       if (available <= 0) return;
       const base = 100;
-      text.style.fontSize = base + 'px';
+      slab.style.fontSize = base + 'px';
       const w1 = text.offsetWidth;
       if (!w1) return;
       let size = base * (available * 0.88) / w1;
-      text.style.fontSize = size.toFixed(2) + 'px';
+      slab.style.fontSize = size.toFixed(2) + 'px';
       const w2 = text.offsetWidth;
-      if (w2) text.style.fontSize = (size * (available * 0.88) / w2).toFixed(2) + 'px';
+      if (w2) slab.style.fontSize = (size * (available * 0.88) / w2).toFixed(2) + 'px';
     }
 
-    function frame(now) {
-      if (!visible || reduceMotion.matches) { raf = 0; last = 0; return; }
-      if (last) elapsed += now - last;
-      last = now;
-      const t = (elapsed % PERIOD) / PERIOD * TAU;
-      const ry = 12 * Math.sin(t);
-      const rz = 2 * Math.sin(t + TAU / 3);
-      const sx = 5 * Math.sin(t + (2 * TAU) / 3);
-      text.style.transform = 'rotateY(' + ry.toFixed(3) + 'deg) rotateZ(' + rz.toFixed(3) + 'deg) skewX(' + sx.toFixed(3) + 'deg)';
-      raf = requestAnimationFrame(frame);
+    function apply() {
+      slab.style.transform = 'rotateY(' + cur.ry.toFixed(3) + 'deg) rotateZ(' + cur.rz.toFixed(3) + 'deg) skewX(' + cur.sx.toFixed(3) + 'deg)';
     }
 
-    function start() {
-      if (raf || !visible || reduceMotion.matches) return;
-      last = 0;
-      raf = requestAnimationFrame(frame);
+    function tick() {
+      let moving = false;
+      for (const k in cur) {
+        const diff = target[k] - cur[k];
+        if (Math.abs(diff) > 0.02) { cur[k] += diff * 0.14; moving = true; }
+        else cur[k] = target[k];
+      }
+      apply();
+      if (moving) {
+        raf = requestAnimationFrame(tick);
+      } else {
+        raf = 0;
+        if (!target.ry && !target.rz && !target.sx) slab.style.transform = '';
+      }
     }
-    function stop() {
-      if (raf) { cancelAnimationFrame(raf); raf = 0; }
-      last = 0;
+
+    function animate() {
+      if (!raf && !reduceMotion.matches) raf = requestAnimationFrame(tick);
+    }
+
+    function reset() {
+      target.ry = target.rz = target.sx = 0;
+      animate();
+    }
+
+    function onMove(e) {
+      if (reduceMotion.matches || e.pointerType === 'touch') return;
+      const r = sign.getBoundingClientRect();
+      const nx = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width) * 2 - 1));
+      const ny = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height) * 2 - 1));
+      sign.style.setProperty('--mx', (((nx + 1) / 2) * 100).toFixed(1) + '%');
+      sign.style.setProperty('--my', (((ny + 1) / 2) * 100).toFixed(1) + '%');
+      target.ry = nx * 12;
+      target.rz = ny * 2;
+      target.sx = (nx * 0.7 - ny * 0.3) * 5;
+      animate();
     }
 
     fit();
@@ -1041,23 +1064,26 @@
     window.addEventListener('resize', fit);
     window.addEventListener('load', fit);
 
+    sign.addEventListener('pointermove', onMove);
+    sign.addEventListener('pointerleave', reset);
+    sign.addEventListener('pointercancel', reset);
+
     if ('IntersectionObserver' in window) {
       new IntersectionObserver((entries) => {
-        visible = entries[0].isIntersecting;
-        if (visible) start(); else stop();
+        if (!entries[0].isIntersecting) reset();
       }, { threshold: 0.01 }).observe(sign);
-    } else {
-      visible = true;
-      start();
     }
 
     if (reduceMotion.addEventListener) {
       reduceMotion.addEventListener('change', () => {
-        if (reduceMotion.matches) { stop(); text.style.transform = 'none'; }
-        else start();
+        if (reduceMotion.matches) {
+          if (raf) { cancelAnimationFrame(raf); raf = 0; }
+          cur.ry = cur.rz = cur.sx = 0;
+          target.ry = target.rz = target.sx = 0;
+          slab.style.transform = '';
+        }
       });
     }
-    if (reduceMotion.matches) text.style.transform = 'none';
   }
 
   /* -------------------- Init -------------------- */
