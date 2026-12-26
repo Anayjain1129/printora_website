@@ -1890,22 +1890,39 @@ figure { margin: 0; }
   background: radial-gradient(circle, rgba(var(--accent-rgb), 0.32) 0%, transparent 68%);
   pointer-events: none;
 }
-.section-ink::after {
-  content: 'PRINTORA';
-  position: absolute;
-  left: 50%; bottom: -0.28em;
-  transform: translateX(-50%);
-  font-family: var(--font-body);
-  font-weight: 700;
-  font-size: clamp(90px, 19vw, 260px);
-  letter-spacing: -0.05em;
-  line-height: 1;
-  color: rgba(255, 255, 255, 0.04);
+.instagram-inner { position: relative; z-index: 1; }
+
+/* ============ Giant brand sign above footer ============ */
+.brand-sign {
+  background: #0a0a0a;
+  color: #ffffff;
+  padding: clamp(56px, 8vw, 120px) 0;
+  overflow: hidden;
+}
+.brand-sign-stage {
+  perspective: 900px;
+  width: 100%;
+  padding: 0 clamp(12px, 2.5vw, 32px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.brand-sign-text {
+  display: inline-block;
+  font-family: 'Inter Tight', var(--font-body);
+  font-weight: 900;
+  font-style: italic;
+  font-size: 100px; /* fitted to width by JS */
+  line-height: 0.95;
+  letter-spacing: -0.055em;
   white-space: nowrap;
-  pointer-events: none;
+  color: #ffffff;
+  transform-origin: center center;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  will-change: transform;
   user-select: none;
 }
-.instagram-inner { position: relative; z-index: 1; }
 
 /* Announcement bar subtle sheen */
 .announcement-bar { background: linear-gradient(90deg, var(--ink-section) 0%, #2b2420 50%, var(--ink-section) 100%); }

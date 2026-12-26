@@ -988,6 +988,78 @@
     qsa('[data-reveal]').forEach(el => observer.observe(el));
   }
 
+  /* -------------------- Giant brand sign (3D sway) -------------------- */
+  function initBrandSign() {
+    const text = qs('#brandSignText');
+    const sign = qs('.brand-sign');
+    if (!text || !sign) return;
+    const stage = text.parentElement;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const PERIOD = 8000;
+    const TAU = Math.PI * 2;
+    let raf = 0, last = 0, elapsed = 0, visible = false;
+
+    function fit() {
+      const style = getComputedStyle(stage);
+      const pad = (parseFloat(style.paddingLeft) || 0) + (parseFloat(style.paddingRight) || 0);
+      const available = stage.clientWidth - pad;
+      if (available <= 0) return;
+      const base = 100;
+      text.style.fontSize = base + 'px';
+      const w1 = text.offsetWidth;
+      if (!w1) return;
+      let size = base * (available * 0.88) / w1;
+      text.style.fontSize = size.toFixed(2) + 'px';
+      const w2 = text.offsetWidth;
+      if (w2) text.style.fontSize = (size * (available * 0.88) / w2).toFixed(2) + 'px';
+    }
+
+    function frame(now) {
+      if (!visible || reduceMotion.matches) { raf = 0; last = 0; return; }
+      if (last) elapsed += now - last;
+      last = now;
+      const t = (elapsed % PERIOD) / PERIOD * TAU;
+      const ry = 12 * Math.sin(t);
+      const rz = 2 * Math.sin(t + TAU / 3);
+      const sx = 5 * Math.sin(t + (2 * TAU) / 3);
+      text.style.transform = 'rotateY(' + ry.toFixed(3) + 'deg) rotateZ(' + rz.toFixed(3) + 'deg) skewX(' + sx.toFixed(3) + 'deg)';
+      raf = requestAnimationFrame(frame);
+    }
+
+    function start() {
+      if (raf || !visible || reduceMotion.matches) return;
+      last = 0;
+      raf = requestAnimationFrame(frame);
+    }
+    function stop() {
+      if (raf) { cancelAnimationFrame(raf); raf = 0; }
+      last = 0;
+    }
+
+    fit();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+    window.addEventListener('resize', fit);
+    window.addEventListener('load', fit);
+
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver((entries) => {
+        visible = entries[0].isIntersecting;
+        if (visible) start(); else stop();
+      }, { threshold: 0.01 }).observe(sign);
+    } else {
+      visible = true;
+      start();
+    }
+
+    if (reduceMotion.addEventListener) {
+      reduceMotion.addEventListener('change', () => {
+        if (reduceMotion.matches) { stop(); text.style.transform = 'none'; }
+        else start();
+      });
+    }
+    if (reduceMotion.matches) text.style.transform = 'none';
+  }
+
   /* -------------------- Init -------------------- */
   ﻿  /* -------------------- Hydrate config-driven content -------------------- */
   function hydrateConfig() {
@@ -1040,6 +1112,7 @@
     initCustomForm();
     initHeroPrint();
     initReveal();
+    initBrandSign();
 
     // Re-bind wishlist buttons that may exist outside product cards
     qsa('[data-wish]').forEach(btn => {
