@@ -9,6 +9,17 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('printora-theme');
+        if (t !== 'light' && t !== 'dark') {
+          t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    })();
+  </script>
   <link rel="stylesheet" href="/css/styles.css">
 </head>
 <body>
@@ -21,7 +32,11 @@
       <ul class="nav-links">
         <li><a href="/">Home</a></li><li><a href="/shop">Shop</a></li><li><a href="/custom" class="active">Custom Studio</a></li><li><a href="https://www.shiprocket.in/shipment-tracking/" target="_blank" rel="noopener">Track Order</a></li><li><a href="/about">About</a></li><li><a href="/contact">Contact</a></li>
       </ul>
-      <div class="nav-actions"><button class="icon-btn" id="cartBtn" aria-label="Open cart"><svg viewBox="0 0 24 24"><path d="M6 8V6a6 6 0 1 1 12 0v2"/><path d="M3 8h18l-1 13H4L3 8z"/></svg><span class="cart-count" id="cartCount">0</span></button></div>
+      <div class="nav-actions"><button class="icon-btn theme-toggle" id="themeToggle" aria-label="Switch to dark theme" title="Switch theme" aria-pressed="false">
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="icon-btn" id="cartBtn" aria-label="Open cart"><svg viewBox="0 0 24 24"><path d="M6 8V6a6 6 0 1 1 12 0v2"/><path d="M3 8h18l-1 13H4L3 8z"/></svg><span class="cart-count" id="cartCount">0</span></button></div>
     </nav>
     <div class="mobile-nav" id="mobileNav" aria-hidden="true"><ul class="mobile-nav-links"><li><a href="/">Home</a></li><li><a href="/shop">Shop</a></li><li><a href="/custom">Custom Studio</a></li><li><a href="https://www.shiprocket.in/shipment-tracking/" target="_blank" rel="noopener">Track Order</a></li><li><a href="/about">About</a></li><li><a href="/contact">Contact</a></li></ul></div>
   </header>

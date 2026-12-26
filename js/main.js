@@ -944,6 +944,50 @@
     });
   }
 
+  /* -------------------- Theme toggle -------------------- */
+  function initThemeToggle() {
+    const btn = qs('#themeToggle');
+    const root = document.documentElement;
+    const sync = (theme) => {
+      const dark = theme === 'dark';
+      root.dataset.theme = dark ? 'dark' : 'light';
+      if (btn) {
+        btn.setAttribute('aria-pressed', String(dark));
+        btn.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+        btn.title = dark ? 'Switch to light theme' : 'Switch to dark theme';
+      }
+    };
+    sync(root.dataset.theme || 'light');
+    if (btn) {
+      btn.addEventListener('click', () => {
+        const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        sync(next);
+        try { localStorage.setItem('printora-theme', next); } catch (e) {}
+      });
+    }
+    window.addEventListener('storage', (e) => {
+      if (e.key === 'printora-theme' && (e.newValue === 'light' || e.newValue === 'dark')) sync(e.newValue);
+    });
+  }
+
+  /* -------------------- Scroll reveal -------------------- */
+  function initReveal() {
+    if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    qsa('.section-head, .category-card, .product-card, .value-card, .insta-tile, .custom-banner-card').forEach(el => {
+      el.setAttribute('data-reveal', '');
+    });
+    document.documentElement.classList.add('js-reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+    qsa('[data-reveal]').forEach(el => observer.observe(el));
+  }
+
   /* -------------------- Init -------------------- */
   ﻿  /* -------------------- Hydrate config-driven content -------------------- */
   function hydrateConfig() {
@@ -969,6 +1013,7 @@
   }
 
   async function init() {
+    initThemeToggle();
     buildCartDrawer();
     updateCartCount();
     initMobileNav();
@@ -994,6 +1039,7 @@
     initProductPage();
     initCustomForm();
     initHeroPrint();
+    initReveal();
 
     // Re-bind wishlist buttons that may exist outside product cards
     qsa('[data-wish]').forEach(btn => {

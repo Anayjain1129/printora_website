@@ -17,6 +17,17 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('printora-theme');
+        if (t !== 'light' && t !== 'dark') {
+          t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    })();
+  </script>
   <link rel="stylesheet" href="/css/styles.css">
 </head>
 <body>
@@ -64,6 +75,10 @@
         <a class="icon-btn hide-mobile-sm" href="https://www.instagram.com/printora.studios/" target="_blank" rel="noopener" aria-label="Instagram">
           <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg>
         </a>
+        <button class="icon-btn theme-toggle" id="themeToggle" aria-label="Switch to dark theme" title="Switch theme" aria-pressed="false">
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
         <button class="icon-btn" id="cartBtn" aria-label="Open cart">
           <svg viewBox="0 0 24 24"><path d="M6 8V6a6 6 0 1 1 12 0v2"/><path d="M3 8h18l-1 13H4L3 8z"/></svg>
           <span class="cart-count" id="cartCount">0</span>
@@ -121,6 +136,16 @@
       </div>
 
       <div class="hero-visual" aria-label="Animation showing a 3D printed gift building layer by layer">
+        <span class="pill-chip hero-float hero-float-1" aria-hidden="true"><span class="chip-dot"></span>Made to order</span>
+        <span class="pill-chip hero-float hero-float-2" aria-hidden="true"><span class="chip-dot"></span>Small-batch studio</span>
+        <div class="hero-scatter hero-scatter-a" aria-hidden="true">
+          <img src="/assets/images/product-moon-lamp.svg" alt="" loading="lazy">
+          <span>Moon Lamp</span>
+        </div>
+        <div class="hero-scatter hero-scatter-b" aria-hidden="true">
+          <img src="/assets/images/product-keychain.svg" alt="" loading="lazy">
+          <span>Name Keychain</span>
+        </div>
         <div class="print-stage">
           <div class="print-stage-glow"></div>
           <!-- The print bed -->
@@ -186,6 +211,24 @@
       <svg viewBox="0 0 1200 20" preserveAspectRatio="none"><path d="M0 10 Q 30 2, 60 10 T 120 10 T 180 10 T 240 10 T 300 10 T 360 10 T 420 10 T 480 10 T 540 10 T 600 10 T 660 10 T 720 10 T 780 10 T 840 10 T 900 10 T 960 10 T 1020 10 T 1080 10 T 1140 10 T 1200 10" fill="none" stroke="currentColor" stroke-width="1"/></svg>
     </div>
   </section>
+
+  <!-- ==================== MARQUEE ==================== -->
+  <div class="marquee-band" aria-hidden="true">
+    <div class="marquee-track">
+      <span class="pill-chip"><span class="chip-dot"></span>Made to order</span><span class="marquee-star">✦</span>
+      <span class="pill-chip">Printed layer by layer</span><span class="marquee-star">✦</span>
+      <span class="pill-chip">Ships across India</span><span class="marquee-star">✦</span>
+      <span class="pill-chip">Personalised for you</span><span class="marquee-star">✦</span>
+      <span class="pill-chip">Small Indian studio</span><span class="marquee-star">✦</span>
+      <span class="pill-chip">Custom prints welcome</span><span class="marquee-star">✦</span>
+      <span class="pill-chip"><span class="chip-dot"></span>Made to order</span><span class="marquee-star">✦</span>
+      <span class="pill-chip">Printed layer by layer</span><span class="marquee-star">✦</span>
+      <span class="pill-chip">Ships across India</span><span class="marquee-star">✦</span>
+      <span class="pill-chip">Personalised for you</span><span class="marquee-star">✦</span>
+      <span class="pill-chip">Small Indian studio</span><span class="marquee-star">✦</span>
+      <span class="pill-chip">Custom prints welcome</span><span class="marquee-star">✦</span>
+    </div>
+  </div>
 
   <!-- ==================== TRUST STRIP ==================== -->
   <div class="trust-strip">
