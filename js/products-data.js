@@ -1,5 +1,3 @@
-/* Editable product data mirror. Keep in sync with products.json.
-   The site loads products.json when served over HTTP, and falls back to this file when opened as file:// */
 window.PRINTORA_PRODUCTS = [
   {
     "id": "desk-organizer-arc",
@@ -7,11 +5,26 @@ window.PRINTORA_PRODUCTS = [
     "category": "Desk & Organisers",
     "price": 899,
     "salePrice": 699,
-    "colours": ["#F2E9DD", "#2E2E2E", "#C8A97A", "#7FA99B"],
-    "colourNames": ["Ivory", "Charcoal", "Sand", "Sage"],
-    "images": ["assets/images/product-desk-arc.svg"],
+    "colours": [
+      "#F2E9DD",
+      "#2E2E2E",
+      "#C8A97A",
+      "#7FA99B"
+    ],
+    "colourNames": [
+      "Ivory",
+      "Charcoal",
+      "Sand",
+      "Sage"
+    ],
+    "images": [
+      "assets/images/product-desk-arc.svg"
+    ],
     "description": "A tidy home for pens, clips, and the little things that wander off. 3D printed with a smooth matte finish and sized to sit neatly beside your laptop.",
-    "tags": ["bestseller", "desk"],
+    "tags": [
+      "bestseller",
+      "desk"
+    ],
     "badge": "Best Seller",
     "personalizable": false
   },
@@ -21,11 +34,26 @@ window.PRINTORA_PRODUCTS = [
     "category": "Desk & Organisers",
     "price": 499,
     "salePrice": 349,
-    "colours": ["#2E2E2E", "#F2E9DD", "#D97757", "#7FA99B"],
-    "colourNames": ["Charcoal", "Ivory", "Terracotta", "Sage"],
-    "images": ["assets/images/product-cable-dock.svg"],
+    "colours": [
+      "#2E2E2E",
+      "#F2E9DD",
+      "#D97757",
+      "#7FA99B"
+    ],
+    "colourNames": [
+      "Charcoal",
+      "Ivory",
+      "Terracotta",
+      "Sage"
+    ],
+    "images": [
+      "assets/images/product-cable-dock.svg"
+    ],
     "description": "Keep charging cables from slipping off the table. A simple, satisfying desk upgrade, printed in durable PLA.",
-    "tags": ["bestseller", "desk"],
+    "tags": [
+      "bestseller",
+      "desk"
+    ],
     "badge": "Sale",
     "personalizable": false
   },
@@ -35,11 +63,26 @@ window.PRINTORA_PRODUCTS = [
     "category": "Desk & Organisers",
     "price": 599,
     "salePrice": 449,
-    "colours": ["#F2E9DD", "#2E2E2E", "#6C8EBF", "#D97757"],
-    "colourNames": ["Ivory", "Charcoal", "Sky", "Terracotta"],
-    "images": ["assets/images/product-phone-stand.svg"],
+    "colours": [
+      "#F2E9DD",
+      "#2E2E2E",
+      "#6C8EBF",
+      "#D97757"
+    ],
+    "colourNames": [
+      "Ivory",
+      "Charcoal",
+      "Sky",
+      "Terracotta"
+    ],
+    "images": [
+      "assets/images/product-phone-stand.svg"
+    ],
     "description": "A sturdy, pocket-friendly stand for video calls and binge sessions. Designed with a gentle wave that shows off the layer-by-layer craft.",
-    "tags": ["desk", "gift"],
+    "tags": [
+      "desk",
+      "gift"
+    ],
     "badge": "New",
     "personalizable": false
   },
@@ -49,8 +92,14 @@ window.PRINTORA_PRODUCTS = [
     "category": "Lamps & Decor",
     "price": 1499,
     "salePrice": 1199,
-    "colours": ["#F7F3EE", "#F6D9A8"],
-    "colourNames": ["Warm White", "Soft Glow"],
+    "colours": [
+      "#F7F3EE",
+      "#F6D9A8"
+    ],
+    "colourNames": [
+      "Warm White",
+      "Soft Glow"
+    ],
     "images": [
       "assets/lithophane/1.webp",
       "assets/lithophane/2025-08-13_e2fc65679d015.webp",
@@ -59,7 +108,11 @@ window.PRINTORA_PRODUCTS = [
       "assets/lithophane/2025-08-13_121d3284174ae8.webp"
     ],
     "description": "Your favourite photo, turned into a glowing keepsake. We print your image as a lithophane that comes alive when lit. A truly personal gift.",
-    "tags": ["bestseller", "custom", "gift"],
+    "tags": [
+      "bestseller",
+      "custom",
+      "gift"
+    ],
     "badge": "Make it yours",
     "personalizable": true
   },
@@ -69,11 +122,25 @@ window.PRINTORA_PRODUCTS = [
     "category": "Lamps & Decor",
     "price": 1299,
     "salePrice": 999,
-    "colours": ["#F7F3EE", "#F6D9A8", "#F2C6C2"],
-    "colourNames": ["Moon White", "Warm Glow", "Blush"],
-    "images": ["assets/images/product-moon-lamp.svg"],
+    "colours": [
+      "#F7F3EE",
+      "#F6D9A8",
+      "#F2C6C2"
+    ],
+    "colourNames": [
+      "Moon White",
+      "Warm Glow",
+      "Blush"
+    ],
+    "images": [
+      "assets/images/product-moon-lamp.svg"
+    ],
     "description": "A textured moon lamp that brings a calm, cosy vibe to any corner. Printed layer by layer for a beautiful, tactile surface.",
-    "tags": ["decor", "gift", "bestseller"],
+    "tags": [
+      "decor",
+      "gift",
+      "bestseller"
+    ],
     "badge": "Best Seller",
     "personalizable": false
   },
@@ -83,11 +150,26 @@ window.PRINTORA_PRODUCTS = [
     "category": "Lamps & Decor",
     "price": 699,
     "salePrice": 549,
-    "colours": ["#F2E9DD", "#2E2E2E", "#7FA99B", "#D97757"],
-    "colourNames": ["Ivory", "Charcoal", "Sage", "Terracotta"],
-    "images": ["assets/images/product-planter.svg"],
+    "colours": [
+      "#F2E9DD",
+      "#2E2E2E",
+      "#7FA99B",
+      "#D97757"
+    ],
+    "colourNames": [
+      "Ivory",
+      "Charcoal",
+      "Sage",
+      "Terracotta"
+    ],
+    "images": [
+      "assets/images/product-planter.svg"
+    ],
     "description": "A geometric planter for succulents and small greens. Lightweight, modern, and made to order in your favourite colour.",
-    "tags": ["decor", "home"],
+    "tags": [
+      "decor",
+      "home"
+    ],
     "badge": "Popular",
     "personalizable": false
   },
@@ -97,11 +179,29 @@ window.PRINTORA_PRODUCTS = [
     "category": "Keychains & Name Tags",
     "price": 299,
     "salePrice": 199,
-    "colours": ["#2E2E2E", "#F2E9DD", "#D97757", "#6C8EBF", "#E8A5B3"],
-    "colourNames": ["Charcoal", "Ivory", "Terracotta", "Sky", "Blush"],
-    "images": ["assets/images/product-keychain.svg"],
+    "colours": [
+      "#2E2E2E",
+      "#F2E9DD",
+      "#D97757",
+      "#6C8EBF",
+      "#E8A5B3"
+    ],
+    "colourNames": [
+      "Charcoal",
+      "Ivory",
+      "Terracotta",
+      "Sky",
+      "Blush"
+    ],
+    "images": [
+      "assets/images/product-keychain.svg"
+    ],
     "description": "Your name, your colour. A crisp, lightweight keychain made just for you. Perfect for bags, keys, and little gifts.",
-    "tags": ["bestseller", "custom", "gift"],
+    "tags": [
+      "bestseller",
+      "custom",
+      "gift"
+    ],
     "badge": "Best Seller",
     "personalizable": true
   },
@@ -111,11 +211,26 @@ window.PRINTORA_PRODUCTS = [
     "category": "Keychains & Name Tags",
     "price": 349,
     "salePrice": 249,
-    "colours": ["#D97757", "#6C8EBF", "#7FA99B", "#2E2E2E"],
-    "colourNames": ["Terracotta", "Sky", "Sage", "Charcoal"],
-    "images": ["assets/images/product-pet-tag.svg"],
+    "colours": [
+      "#D97757",
+      "#6C8EBF",
+      "#7FA99B",
+      "#2E2E2E"
+    ],
+    "colourNames": [
+      "Terracotta",
+      "Sky",
+      "Sage",
+      "Charcoal"
+    ],
+    "images": [
+      "assets/images/product-pet-tag.svg"
+    ],
     "description": "A cute, durable tag with your pet's name and your number on the back. Made to order so it feels as special as they are.",
-    "tags": ["custom", "gift"],
+    "tags": [
+      "custom",
+      "gift"
+    ],
     "badge": "Custom",
     "personalizable": true
   },
@@ -125,11 +240,29 @@ window.PRINTORA_PRODUCTS = [
     "category": "Keychains & Name Tags",
     "price": 349,
     "salePrice": 279,
-    "colours": ["#2E2E2E", "#D97757", "#6C8EBF", "#F2E9DD"],
-    "colourNames": ["Charcoal", "Terracotta", "Sky", "Ivory"],
-    "images": ["assets/images/product-luggage-tag.svg"],
+    "colours": [
+      "#2E2E2E",
+      "#D97757",
+      "#6C8EBF",
+      "#F2E9DD"
+    ],
+    "colourNames": [
+      "Charcoal",
+      "Terracotta",
+      "Sky",
+      "Ivory"
+    ],
+    "images": [
+      "assets/luggage-tag/16b3bc2a05ecab29.webp",
+      "assets/luggage-tag/2024-10-18_d714242a4a85f.webp",
+      "assets/luggage-tag/2f494c213feee2e3.webp",
+      "assets/luggage-tag/45b437142f7cd872.webp"
+    ],
     "description": "Spot your bag in a second. A bold, personalised luggage tag built to travel with you.",
-    "tags": ["travel", "custom"],
+    "tags": [
+      "travel",
+      "custom"
+    ],
     "badge": "New",
     "personalizable": true
   },
@@ -139,11 +272,26 @@ window.PRINTORA_PRODUCTS = [
     "category": "Gifts",
     "price": 799,
     "salePrice": 599,
-    "colours": ["#F2E9DD", "#2E2E2E", "#D97757", "#7FA99B"],
-    "colourNames": ["Ivory", "Charcoal", "Terracotta", "Sage"],
-    "images": ["assets/images/product-figurine.svg"],
+    "colours": [
+      "#F2E9DD",
+      "#2E2E2E",
+      "#D97757",
+      "#7FA99B"
+    ],
+    "colourNames": [
+      "Ivory",
+      "Charcoal",
+      "Terracotta",
+      "Sage"
+    ],
+    "images": [
+      "assets/images/product-figurine.svg"
+    ],
     "description": "A little character with a lot of charm. A fun desk buddy or a thoughtful small gift, printed with fine detail.",
-    "tags": ["gift", "decor"],
+    "tags": [
+      "gift",
+      "decor"
+    ],
     "badge": "Gift pick",
     "personalizable": false
   },
@@ -153,11 +301,24 @@ window.PRINTORA_PRODUCTS = [
     "category": "Gifts",
     "price": 899,
     "salePrice": 699,
-    "colours": ["#F2E9DD", "#2E2E2E", "#C8A97A"],
-    "colourNames": ["Ivory", "Charcoal", "Sand"],
-    "images": ["assets/images/product-frame.svg"],
+    "colours": [
+      "#F2E9DD",
+      "#2E2E2E",
+      "#C8A97A"
+    ],
+    "colourNames": [
+      "Ivory",
+      "Charcoal",
+      "Sand"
+    ],
+    "images": [
+      "assets/images/product-frame.svg"
+    ],
     "description": "A modern, layered frame that lets your photo do the talking. Add a name or date for an extra personal touch.",
-    "tags": ["gift", "custom"],
+    "tags": [
+      "gift",
+      "custom"
+    ],
     "badge": "Custom",
     "personalizable": true
   },
@@ -167,11 +328,27 @@ window.PRINTORA_PRODUCTS = [
     "category": "Gifts",
     "price": 799,
     "salePrice": 599,
-    "colours": ["#F6D9A8", "#D97757", "#F2E9DD", "#C8A97A"],
-    "colourNames": ["Marigold", "Terracotta", "Ivory", "Sand"],
-    "images": ["assets/images/product-diya.svg"],
+    "colours": [
+      "#F6D9A8",
+      "#D97757",
+      "#F2E9DD",
+      "#C8A97A"
+    ],
+    "colourNames": [
+      "Marigold",
+      "Terracotta",
+      "Ivory",
+      "Sand"
+    ],
+    "images": [
+      "assets/images/product-diya.svg"
+    ],
     "description": "A modern take on a festive favourite. Reusable tealight holders with warm, layered texture. Great for gifting and home decor.",
-    "tags": ["gift", "decor", "festive"],
+    "tags": [
+      "gift",
+      "decor",
+      "festive"
+    ],
     "badge": "Festive",
     "personalizable": false
   },
@@ -181,11 +358,29 @@ window.PRINTORA_PRODUCTS = [
     "category": "Custom",
     "price": 999,
     "salePrice": 799,
-    "colours": ["#F2E9DD", "#2E2E2E", "#D97757", "#6C8EBF", "#E8A5B3"],
-    "colourNames": ["Ivory", "Charcoal", "Terracotta", "Sky", "Blush"],
-    "images": ["assets/images/product-name-sign.svg"],
+    "colours": [
+      "#F2E9DD",
+      "#2E2E2E",
+      "#D97757",
+      "#6C8EBF",
+      "#E8A5B3"
+    ],
+    "colourNames": [
+      "Ivory",
+      "Charcoal",
+      "Terracotta",
+      "Sky",
+      "Blush"
+    ],
+    "images": [
+      "assets/images/product-name-sign.svg"
+    ],
     "description": "A bold name sign for desks, shelves, or kids' rooms. Tell us the name and colour, and we'll print it to order.",
-    "tags": ["custom", "bestseller", "gift"],
+    "tags": [
+      "custom",
+      "bestseller",
+      "gift"
+    ],
     "badge": "Make it yours",
     "personalizable": true
   },
@@ -195,11 +390,26 @@ window.PRINTORA_PRODUCTS = [
     "category": "Custom",
     "price": 499,
     "salePrice": 399,
-    "colours": ["#F2E9DD", "#D97757", "#6C8EBF", "#7FA99B"],
-    "colourNames": ["Ivory", "Terracotta", "Sky", "Sage"],
-    "images": ["assets/images/product-cookie-cutter.svg"],
+    "colours": [
+      "#F2E9DD",
+      "#D97757",
+      "#6C8EBF",
+      "#7FA99B"
+    ],
+    "colourNames": [
+      "Ivory",
+      "Terracotta",
+      "Sky",
+      "Sage"
+    ],
+    "images": [
+      "assets/images/product-cookie-cutter.svg"
+    ],
     "description": "A shape that's yours. Send us an idea, logo, or name and we'll turn it into a custom cookie cutter. Food-safe handling guidance included.",
-    "tags": ["custom", "gift"],
+    "tags": [
+      "custom",
+      "gift"
+    ],
     "badge": "Custom",
     "personalizable": true
   },
@@ -209,11 +419,26 @@ window.PRINTORA_PRODUCTS = [
     "category": "Desk & Organisers",
     "price": 599,
     "salePrice": 449,
-    "colours": ["#2E2E2E", "#F2E9DD", "#7FA99B", "#D97757"],
-    "colourNames": ["Charcoal", "Ivory", "Sage", "Terracotta"],
-    "images": ["assets/images/product-earbud-case.svg"],
+    "colours": [
+      "#2E2E2E",
+      "#F2E9DD",
+      "#7FA99B",
+      "#D97757"
+    ],
+    "colourNames": [
+      "Charcoal",
+      "Ivory",
+      "Sage",
+      "Terracotta"
+    ],
+    "images": [
+      "assets/images/product-earbud-case.svg"
+    ],
     "description": "A compact snap-shut case for earbuds and small essentials. Tough, light, and easy to toss in a bag.",
-    "tags": ["desk", "travel"],
+    "tags": [
+      "desk",
+      "travel"
+    ],
     "badge": "Practical",
     "personalizable": false
   },
@@ -223,11 +448,25 @@ window.PRINTORA_PRODUCTS = [
     "category": "Gifts",
     "price": 349,
     "salePrice": 249,
-    "colours": ["#2E2E2E", "#F2E9DD", "#D97757", "#7FA99B"],
-    "colourNames": ["Charcoal", "Ivory", "Terracotta", "Sage"],
-    "images": ["assets/images/product-bookmark.svg"],
+    "colours": [
+      "#2E2E2E",
+      "#F2E9DD",
+      "#D97757",
+      "#7FA99B"
+    ],
+    "colourNames": [
+      "Charcoal",
+      "Ivory",
+      "Terracotta",
+      "Sage"
+    ],
+    "images": [
+      "assets/images/product-bookmark.svg"
+    ],
     "description": "Slim, sturdy bookmarks with a clean layered look. A sweet little add-on gift for readers.",
-    "tags": ["gift"],
+    "tags": [
+      "gift"
+    ],
     "badge": "Little gift",
     "personalizable": false
   }

@@ -125,7 +125,7 @@
     "salePrice": 279,
     "colours": ["#2E2E2E", "#D97757", "#6C8EBF", "#F2E9DD"],
     "colourNames": ["Charcoal", "Terracotta", "Sky", "Ivory"],
-    "images": ["assets/images/product-luggage-tag.svg"],
+    "images": ["assets/luggage-tag/16b3bc2a05ecab29.webp","assets/luggage-tag/2024-10-18_d714242a4a85f.webp","assets/luggage-tag/2f494c213feee2e3.webp","assets/luggage-tag/45b437142f7cd872.webp"],
     "description": "Spot your bag in a second. A bold, personalised luggage tag built to travel with you.",
     "tags": ["travel", "custom"],
     "badge": "New",
