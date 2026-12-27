@@ -1,0 +1,7 @@
+# Local camera RAW sources (converted to web-ready images in assets/images/)
+*.CR2
+*.CR3
+*.NEF
+*.ARW
+*.DNG
+assets/founder img/
