@@ -228,7 +228,11 @@ window.PRINTORA_PRODUCTS = [
       "Charcoal"
     ],
     "images": [
-      "assets/images/product-pet-tag.svg"
+      "assets/pet-tag/2b762116561ad5de.webp",
+      "assets/pet-tag/555068a391c5cbd3.webp",
+      "assets/pet-tag/5d448870cb7ab005.webp",
+      "assets/pet-tag/6225cedb5fffae0d.webp",
+      "assets/pet-tag/df5a072423995055.webp"
     ],
     "description": "A cute, durable tag with your pet's name and your number on the back. Made to order so it feels as special as they are.",
     "tags": [
