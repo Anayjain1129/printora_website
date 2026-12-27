@@ -929,7 +929,7 @@
       }
       const subject = encodeURIComponent('Printora website enquiry from ' + name);
       const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`);
-      const mail = `mailto:${CONFIG.email || 'hello@printora.studio'}?subject=${subject}&body=${body}`;
+      const mail = `mailto:${CONFIG.email || 'printorastudios.3d@gmail.com'}?subject=${subject}&body=${body}`;
       showFormStatus(qs('#contactStatus'), 'Opening your email app... You can also message us on WhatsApp or Instagram for a faster reply.', 'success');
       window.location.href = mail;
     });
