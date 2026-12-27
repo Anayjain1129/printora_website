@@ -87,6 +87,7 @@ node -e "const fs=require('fs'); const p=fs.readFileSync('products.json','utf8')
 - Personalised Name Keychain photos are in `assets/keychain/` (`.webp`), wired to the `name-keychain` product.
 - Custom Pet ID Tag photos are in `assets/pet-tag/` (`.webp`), wired to the `pet-tag` product.
 - Moon Glow Lamp photos are in `assets/moon-lamp/` (`.webp`), wired to the `moon-lamp` product.
+- Minecraft Lantern photos are in `assets/minecraft-lantern/` (`.webp`), wired to the `minecraft-lantern` product (120mm H × 60mm × 60mm).
 - The logo is `gift.png` (used in navbar, footer, favicon). Replace it only if you have a final logo file.
 - Founder photo: `assets/images/founder.jpg` is used in the "A note from the studio" section of `index.html`. Replace this file with a new web-ready image (JPG/WebP) whenever you like; camera RAW sources are ignored via `.gitignore`.
 
@@ -139,7 +140,8 @@ printora_website/
 │   ├── dr-doom-mask/          # Dr Doom mask .webp photos
 │   ├── keychain/              # Name keychain .webp photos
 │   ├── pet-tag/               # Custom Pet ID Tag .webp photos
-│   └── moon-lamp/             # Moon Glow Lamp .webp photos
+│   ├── moon-lamp/             # Moon Glow Lamp .webp photos
+│   └── minecraft-lantern/     # Minecraft Lantern .webp photos
 └── pages/
     ├── shop.html
     ├── product.html

@@ -77,17 +77,18 @@
     "personalizable": false
   },
   {
-    "id": "geometric-planter",
-    "name": "Geo Planter Pot",
+    "id": "minecraft-lantern",
+    "name": "Minecraft Lantern",
     "category": "Lamps & Decor",
     "price": 699,
     "salePrice": 549,
     "colours": ["#F2E9DD", "#2E2E2E", "#7FA99B", "#D97757"],
     "colourNames": ["Ivory", "Charcoal", "Sage", "Terracotta"],
-    "images": ["assets/images/product-planter.svg"],
-    "description": "A geometric planter for succulents and small greens. Lightweight, modern, and made to order in your favourite colour.",
-    "tags": ["decor", "home"],
-    "badge": "Popular",
+    "sizes": ["120mm (H) × 60mm × 60mm"],
+    "images": ["assets/minecraft-lantern/6c4256468aa343e2.webp","assets/minecraft-lantern/e1e45238da27138a.webp"],
+    "description": "A blocky, Minecraft-inspired lantern that brings a warm glow to any desk or shelf. Printed layer by layer with crisp details. Size: 120mm tall, 60mm × 60mm base.",
+    "tags": ["decor", "home", "gift"],
+    "badge": "New",
     "personalizable": false
   },
   {

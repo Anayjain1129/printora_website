@@ -151,8 +151,8 @@ window.PRINTORA_PRODUCTS = [
     "personalizable": false
   },
   {
-    "id": "geometric-planter",
-    "name": "Geo Planter Pot",
+    "id": "minecraft-lantern",
+    "name": "Minecraft Lantern",
     "category": "Lamps & Decor",
     "price": 699,
     "salePrice": 549,
@@ -168,15 +168,20 @@ window.PRINTORA_PRODUCTS = [
       "Sage",
       "Terracotta"
     ],
-    "images": [
-      "assets/images/product-planter.svg"
+    "sizes": [
+      "120mm (H) × 60mm × 60mm"
     ],
-    "description": "A geometric planter for succulents and small greens. Lightweight, modern, and made to order in your favourite colour.",
+    "images": [
+      "assets/minecraft-lantern/6c4256468aa343e2.webp",
+      "assets/minecraft-lantern/e1e45238da27138a.webp"
+    ],
+    "description": "A blocky, Minecraft-inspired lantern that brings a warm glow to any desk or shelf. Printed layer by layer with crisp details. Size: 120mm tall, 60mm × 60mm base.",
     "tags": [
       "decor",
-      "home"
+      "home",
+      "gift"
     ],
-    "badge": "Popular",
+    "badge": "New",
     "personalizable": false
   },
   {
