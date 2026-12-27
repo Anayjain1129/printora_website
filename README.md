@@ -40,9 +40,9 @@ Edit **`js/config.js`**:
 ```js
 window.PRINTORA_CONFIG = {
   brandName: "Printora",
-  whatsappNumber: "91XXXXXXXXXX", // digits only, international format (e.g. 919876543210)
-  phoneDisplay: "+91 XXXXX XXXXX",
-  email: "hello@printora.studio",
+  whatsappNumber: "919183512235", // digits only, international format (e.g. 919876543210)
+  phoneDisplay: "+91 91835 12235",
+  email: "printorastudios.3d@gmail.com",
   city: "India",
   freeShippingAbove: 999,
   trackingUrl: "https://www.shiprocket.in/shipment-tracking/",
