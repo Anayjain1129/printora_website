@@ -85,6 +85,7 @@ node -e "const fs=require('fs'); const p=fs.readFileSync('products.json','utf8')
 - Luggage tag photos are in `assets/luggage-tag/` (`.webp`), wired to the `luggage-tag` product.
 - Dr Doom Mask photos are in `assets/dr-doom-mask/` (`.webp`), wired to the `dr-doom-mask` product.
 - Personalised Name Keychain photos are in `assets/keychain/` (`.webp`), wired to the `name-keychain` product.
+- Custom Pet ID Tag photos are in `assets/pet-tag/` (`.webp`), wired to the `pet-tag` product.
 - The logo is `gift.png` (used in navbar, footer, favicon). Replace it only if you have a final logo file.
 - Founder photo: `assets/images/founder.jpg` is used in the "A note from the studio" section of `index.html`. Replace this file with a new web-ready image (JPG/WebP) whenever you like; camera RAW sources are ignored via `.gitignore`.
 
@@ -135,7 +136,8 @@ printora_website/
 │   ├── lithophane/            # Lithophane lamp .webp photos
 │   ├── luggage-tag/           # Luggage tag .webp photos
 │   ├── dr-doom-mask/          # Dr Doom mask .webp photos
-│   └── keychain/              # Name keychain .webp photos
+│   ├── keychain/              # Name keychain .webp photos
+│   └── pet-tag/               # Custom Pet ID Tag .webp photos
 └── pages/
     ├── shop.html
     ├── product.html
