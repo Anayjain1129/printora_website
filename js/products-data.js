@@ -448,7 +448,7 @@ window.PRINTORA_PRODUCTS = [
     "name": "Dr Doom Mask",
     "category": "Gifts",
     "price": 1299,
-    "salePrice": 999,
+    "salePrice": 1099,
     "colours": [
       "#2E2E2E",
       "#D97757",
