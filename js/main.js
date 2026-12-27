@@ -712,9 +712,7 @@
         <div class="pd-option">
           <label class="pd-option-label" for="pdSize">Size / variant</label>
           <select id="pdSize" class="pd-select">
-            <option value="Standard">Standard</option>
-            <option value="Small">Small (where available)</option>
-            <option value="Large">Large (where available)</option>
+            ${(p.sizes && p.sizes.length ? p.sizes.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join('') : '<option value="Standard">Standard</option><option value="Small">Small (where available)</option><option value="Large">Large (where available)</option>')}
           </select>
           <p class="field-hint">Sizes are indicative. For exact dimensions, message us.</p>
         </div>

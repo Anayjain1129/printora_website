@@ -132,10 +132,16 @@ window.PRINTORA_PRODUCTS = [
       "Warm Glow",
       "Blush"
     ],
-    "images": [
-      "assets/images/product-moon-lamp.svg"
+    "sizes": [
+      "15cm / 6\""
     ],
-    "description": "A textured moon lamp that brings a calm, cosy vibe to any corner. Printed layer by layer for a beautiful, tactile surface.",
+    "images": [
+      "assets/moon-lamp/2024-10-25_0d4406688e175.webp",
+      "assets/moon-lamp/2024-10-25_ad90e5a69bc5a.webp",
+      "assets/moon-lamp/2024-10-27_3d0bd66d97f638.webp",
+      "assets/moon-lamp/2024-11-22_2f0868495cf338.webp"
+    ],
+    "description": "A textured moon lamp that brings a calm, cosy vibe to any corner. Printed layer by layer for a beautiful, tactile surface. Size: 15cm / 6\" tall.",
     "tags": [
       "decor",
       "gift",
