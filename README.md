@@ -86,7 +86,7 @@ node -e "const fs=require('fs'); const p=fs.readFileSync('products.json','utf8')
 - Dr Doom Mask photos are in `assets/dr-doom-mask/` (`.webp`), wired to the `dr-doom-mask` product.
 - Personalised Name Keychain photos are in `assets/keychain/` (`.webp`), wired to the `name-keychain` product.
 - The logo is `gift.png` (used in navbar, footer, favicon). Replace it only if you have a final logo file.
-- Founder photo: replace the placeholder block in the "A note from the studio" section of `index.html` with your photo.
+- Founder photo: `assets/images/founder.jpg` is used in the "A note from the studio" section of `index.html`. Replace this file with a new web-ready image (JPG/WebP) whenever you like; camera RAW sources are ignored via `.gitignore`.
 
 ### 4. Copy & policies
 - Home page copy is in `index.html`.
