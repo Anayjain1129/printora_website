@@ -10,10 +10,10 @@ window.PRINTORA_CONFIG = {
   instagramHandle: "@printora.studios",
   instagramUrl: "https://www.instagram.com/printora.studios/",
   // WhatsApp number in international format, digits only (no +, no spaces). Example: 919876543210
-  whatsappNumber: "91XXXXXXXXXX",
+  whatsappNumber: "919183512235",
   // Display phone number
-  phoneDisplay: "+91 XXXXX XXXXX",
-  email: "hello@printora.studio",
+  phoneDisplay: "+91 91835 12235",
+  email: "printorastudios.3d@gmail.com",
   city: "India", // e.g. "Pune, Maharashtra"
   currency: "Rs.",
   freeShippingAbove: 999,
