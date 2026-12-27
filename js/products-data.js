@@ -240,6 +240,7 @@ window.PRINTORA_PRODUCTS = [
     "category": "Keychains & Name Tags",
     "price": 349,
     "salePrice": 279,
+    "offerText": "Pack of 2 for Rs. 279 — add 2 to cart and leave names & phone numbers below.",
     "colours": [
       "#2E2E2E",
       "#D97757",

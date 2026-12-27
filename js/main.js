@@ -106,7 +106,8 @@
 
   function addToCart(item) {
     const cart = getCart();
-    const key = `${item.id}__${item.colour || 'default'}__${item.size || 'default'}`;
+    const custom = (item.customText || '').toString().trim();
+    const key = `${item.id}__${item.colour || 'default'}__${item.size || 'default'}__${custom.toLowerCase()}`;
     const existing = cart.find(i => i.key === key);
     if (existing) {
       existing.qty += item.qty || 1;
@@ -120,6 +121,7 @@
         colour: item.colour || '',
         colourName: item.colourName || '',
         size: item.size || '',
+        customText: custom,
         image: item.image || '',
         qty: item.qty || 1
       });
@@ -231,6 +233,7 @@
         <div class="cart-item-info">
           <p class="cart-item-name">${escapeHtml(item.name)}</p>
           <p class="cart-item-variant">${[item.colourName, item.size].filter(Boolean).map(escapeHtml).join(' / ') || 'Standard'}</p>
+          ${item.customText ? `<p class="cart-item-variant cart-item-custom">Details: ${escapeHtml(item.customText)}</p>` : ''}
           <p class="cart-item-price">${money(item.salePrice || item.price)}</p>
           <div class="cart-qty">
             <button class="qty-btn" data-qty-dec="${escapeHtml(item.key)}" aria-label="Decrease quantity">−</button>
@@ -272,7 +275,8 @@
     if (cart.length === 0) { toast('Your cart is empty'); return; }
     const lines = cart.map((i, idx) => {
       const variant = [i.colourName, i.size].filter(Boolean).join(', ');
-      return `${idx + 1}. ${i.name}${variant ? ` (${variant})` : ''} x ${i.qty} - ${money((i.salePrice || i.price) * i.qty)}`;
+      const custom = i.customText ? ` | Details: ${i.customText}` : '';
+      return `${idx + 1}. ${i.name}${variant ? ` (${variant})` : ''} x ${i.qty} - ${money((i.salePrice || i.price) * i.qty)}${custom}`;
     });
     const total = cartTotal();
     const msg = `Hi Printora! I'd like to place an order:\n\n${lines.join('\n')}\n\nSubtotal: ${money(total)}\n\nName:\nDelivery pincode:\nAddress:\n\nPlease confirm availability and payment details. Thank you!`;
@@ -698,6 +702,7 @@
           ${hasSale ? `<span class="pd-save">You save ${money(p.price - p.salePrice)}</span>` : ''}
         </div>
         <p class="pd-desc">${escapeHtml(p.description)}</p>
+        ${p.offerText ? `<div class="pd-offer" role="note"><span class="pd-offer-icon" aria-hidden="true">🏷</span><p><strong>Offer:</strong> ${escapeHtml(p.offerText)}</p></div>` : ''}
 
         <div class="pd-option">
           <span class="pd-option-label">Colour: <strong id="pdColourName">${escapeHtml((p.colourNames&&p.colourNames[0])||'Default')}</strong></span>
@@ -715,12 +720,19 @@
         </div>
 
         ${p.personalizable ? `
-        <div class="pd-personalise-note">
-          <span class="pd-personalise-icon" aria-hidden="true">✎</span>
-          <div>
-            <strong>This one can be personalised.</strong>
-            <p>Add a name, text, or note at checkout on WhatsApp, or <a href="/custom">use the Custom Studio</a>.</p>
-          </div>
+        <div class="pd-personalise">
+          <p class="pd-option-label">Personalisation</p>
+          ${p.id === 'luggage-tag' ? `
+            <label class="field-label" for="pdCustomName">Name(s) to print</label>
+            <input class="pd-select pd-input" id="pdCustomName" type="text" maxlength="80" placeholder="e.g. Anay / Tag 2: Priya">
+            <label class="field-label" for="pdCustomPhone" style="margin-top:10px;">Phone number(s) to print</label>
+            <input class="pd-select pd-input" id="pdCustomPhone" type="text" maxlength="40" placeholder="e.g. 98765 43210 / Tag 2: 91234 56789">
+            <p class="field-hint">Getting the 2-for-Rs. 279 offer? Add 2 to cart and enter both names & phone numbers above.</p>
+          ` : `
+            <label class="field-label" for="pdCustomText">Name / text to print (optional)</label>
+            <textarea class="pd-select pd-textarea" id="pdCustomText" rows="3" maxlength="120" placeholder="Enter the name or text you'd like printed"></textarea>
+            <p class="field-hint">We'll confirm the details with you on WhatsApp after you place the order.</p>
+          `}
         </div>` : ''}
 
         <div class="pd-actions">
@@ -786,7 +798,18 @@
     qs('#pdInc').addEventListener('click', () => { qty++; qs('#pdQty').textContent = qty; });
     qs('#pdAdd').addEventListener('click', () => {
       const size = qs('#pdSize') ? qs('#pdSize').value : 'Standard';
-      addToCart({ id: p.id, name: p.name, price: p.price, salePrice: p.salePrice, colour: selectedColour, colourName: selectedColourName, size, image: p.images[0], qty });
+      const customName = qs('#pdCustomName', wrap);
+      const customPhone = qs('#pdCustomPhone', wrap);
+      const customText = qs('#pdCustomText', wrap);
+      let personalisation = '';
+      if (customName || customPhone) {
+        const n = customName ? customName.value.trim() : '';
+        const ph = customPhone ? customPhone.value.trim() : '';
+        if (n || ph) personalisation = `Name: ${n || '-'} | Phone: ${ph || '-'}`;
+      } else if (customText) {
+        personalisation = customText.value.trim();
+      }
+      addToCart({ id: p.id, name: p.name, price: p.price, salePrice: p.salePrice, colour: selectedColour, colourName: selectedColourName, size, customText: personalisation, image: p.images[0], qty });
     });
     qsa('[data-wish]', wrap).forEach(btn => btn.addEventListener('click', () => toggleWishlist(btn.dataset.wish)));
 
