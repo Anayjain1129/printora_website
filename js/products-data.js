@@ -194,7 +194,11 @@ window.PRINTORA_PRODUCTS = [
       "Blush"
     ],
     "images": [
-      "assets/images/product-keychain.svg"
+      "assets/keychain/321cc70085918cd5.webp",
+      "assets/keychain/5acb072cead4b8b2.webp",
+      "assets/keychain/73262c7911d52ceb.webp",
+      "assets/keychain/e76206ed9ab5da81.webp",
+      "assets/keychain/eab962fd320a46f5.webp"
     ],
     "description": "Your name, your colour. A crisp, lightweight keychain made just for you. Perfect for bags, keys, and little gifts.",
     "tags": [
