@@ -217,6 +217,20 @@
     "personalizable": false
   },
   {
+    "id": "dr-doom-mask",
+    "name": "Dr Doom Mask",
+    "category": "Gifts",
+    "price": 1299,
+    "salePrice": 999,
+    "colours": ["#2E2E2E", "#D97757", "#6C8EBF", "#F2E9DD"],
+    "colourNames": ["Charcoal", "Terracotta", "Sky", "Ivory"],
+    "images": ["assets/dr-doom-mask/3f96e4ad1d4bb0b4.webp","assets/dr-doom-mask/593c359409950c03.webp","assets/dr-doom-mask/a11224203fba1b15.webp"],
+    "description": "A bold, 3D-printed Dr Doom mask made to order for fans, cosplay, and display. Lightweight with a smooth matte finish and adjustable fit.",
+    "tags": ["gift", "custom", "cosplay"],
+    "badge": "New",
+    "personalizable": true
+  },
+  {
     "id": "bookmark-set",
     "name": "Minimal Bookmark Set (3 pcs)",
     "category": "Gifts",
