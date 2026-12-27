@@ -82,6 +82,8 @@ node -e "const fs=require('fs'); const p=fs.readFileSync('products.json','utf8')
 ### 3. Images
 - Product/category placeholder SVGs are in `assets/images/`. Replace them with real product photos (JPG/PNG/WebP) and update `products.json` if filenames change.
 - Lithophane lamp photos are in `assets/lithophane/` (`.webp`), wired to the `lithophane-lamp` product.
+- Luggage tag photos are in `assets/luggage-tag/` (`.webp`), wired to the `luggage-tag` product.
+- Dr Doom Mask photos are in `assets/dr-doom-mask/` (`.webp`), wired to the `dr-doom-mask` product.
 - The logo is `gift.png` (used in navbar, footer, favicon). Replace it only if you have a final logo file.
 - Founder photo: replace the placeholder block in the "A note from the studio" section of `index.html` with your photo.
 
@@ -129,7 +131,9 @@ printora_website/
 │   └── main.js                # Cart, products, theme toggle, brand sign
 ├── assets/
 │   ├── images/                # Product & category SVGs/images
-│   └── lithophane/            # Lithophane lamp .webp photos
+│   ├── lithophane/            # Lithophane lamp .webp photos
+│   ├── luggage-tag/           # Luggage tag .webp photos
+│   └── dr-doom-mask/          # Dr Doom mask .webp photos
 └── pages/
     ├── shop.html
     ├── product.html
