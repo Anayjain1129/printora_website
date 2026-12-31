@@ -423,7 +423,9 @@ window.PRINTORA_PRODUCTS = [
       "Sage"
     ],
     "images": [
-      "assets/images/product-cookie-cutter.svg"
+      "assets/cookie-cutter/87fae03f977679f3.webp",
+      "assets/cookie-cutter/98280a5866720e91.webp",
+      "assets/cookie-cutter/d28185dda638bdb1.webp"
     ],
     "description": "A shape that's yours. Send us an idea, logo, or name and we'll turn it into a custom cookie cutter. Food-safe handling guidance included.",
     "tags": [

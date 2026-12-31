@@ -88,6 +88,7 @@ node -e "const fs=require('fs'); const p=fs.readFileSync('products.json','utf8')
 - Custom Pet ID Tag photos are in `assets/pet-tag/` (`.webp`), wired to the `pet-tag` product.
 - Moon Glow Lamp photos are in `assets/moon-lamp/` (`.webp`), wired to the `moon-lamp` product.
 - Minecraft Lantern photos are in `assets/minecraft-lantern/` (`.webp`), wired to the `minecraft-lantern` product (120mm H × 60mm × 60mm).
+- Custom Cookie Cutter photos are in `assets/cookie-cutter/` (`.webp`), wired to the `custom-cookie-cutter` product.
 - The logo is `gift.png` (used in navbar, footer, favicon). Replace it only if you have a final logo file.
 - Founder photo: `assets/images/founder.jpg` is used in the "A note from the studio" section of `index.html`. Replace this file with a new web-ready image (JPG/WebP) whenever you like; camera RAW sources are ignored via `.gitignore`.
 

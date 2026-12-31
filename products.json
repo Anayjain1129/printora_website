@@ -198,7 +198,11 @@
     "salePrice": 399,
     "colours": ["#F2E9DD", "#D97757", "#6C8EBF", "#7FA99B"],
     "colourNames": ["Ivory", "Terracotta", "Sky", "Sage"],
-    "images": ["assets/images/product-cookie-cutter.svg"],
+    "images": [
+      "assets/cookie-cutter/87fae03f977679f3.webp",
+      "assets/cookie-cutter/98280a5866720e91.webp",
+      "assets/cookie-cutter/d28185dda638bdb1.webp"
+    ],
     "description": "A shape that's yours. Send us an idea, logo, or name and we'll turn it into a custom cookie cutter. Food-safe handling guidance included.",
     "tags": ["custom", "gift"],
     "badge": "Custom",
